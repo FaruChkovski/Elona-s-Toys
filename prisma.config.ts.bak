@@ -1,0 +1,10 @@
+import { definePrismaConfig } from "prisma/config";
+
+export default definePrismaConfig({
+  orm: {
+    adapter: {
+      type: "postgresql",
+      connectionString: process.env.DATABASE_URL,
+    },
+  },
+});

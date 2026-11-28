@@ -1,0 +1,130 @@
+'use client'
+
+import { useState } from 'react'
+import { signInWithGoogle, signInWithEmail, signUpWithEmail, logout, currentUser } from '@/lib/auth'
+
+export function AuthModal({ open, onClose, user }: { open: boolean; onClose: () => void; user: any }) {
+  const [mode, setMode] = useState<'signin' | 'signup'>('signin')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [name, setName] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
+  if (!open) return null
+
+  const handleGoogle = async () => {
+    setLoading(true)
+    setError('')
+    try {
+      await signInWithGoogle()
+      onClose()
+    } catch (e: any) {
+      setError(e.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleEmail = async (isSignup: boolean) => {
+    setLoading(true)
+    setError('')
+    try {
+      if (isSignup) {
+        await signUpWithEmail(email, password)
+      } else {
+        await signInWithEmail(email, password)
+      }
+      onClose()
+    } catch (e: any) {
+      setError(e.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleLogout = async () => {
+    await logout()
+    onClose()
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={onClose}>
+      <div
+        className="max-w-md w-full bg-[var(--color-surface)] rounded-2xl p-6 border border-[var(--color-border)] shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-xl font-heading text-[var(--color-primary)]">
+            {mode === 'signin' ? 'Sign In' : 'Create Account'}
+          </h2>
+          <button onClick={onClose} className="text-[var(--color-text-muted)] hover:text-[var(--color-text)]">
+            ×
+          </button>
+        </div>
+
+        <button
+          onClick={handleGoogle}
+          disabled={loading}
+          className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-[var(--color-border)] rounded-lg bg-[var(--color-surface)] text-[var(--color-text)] hover:bg-accent transition-colors disabled:opacity-60"
+        >
+          🔑 Continue with Google
+        </button>
+
+        <hr className="my-6 border-[var(--color-border)]" />
+
+        <div className="space-y-3">
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            disabled={loading}
+            className="w-full px-4 py-3 rounded-lg border border-[var(--color-border)] bg-transparent text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            disabled={loading}
+            className="w-full px-4 py-3 rounded-lg border border-[var(--color-border)] bg-transparent text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+          />
+          {mode === 'signup' && (
+            <input
+              type="text"
+              placeholder="Full Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              disabled={loading}
+              className="w-full px-4 py-3 rounded-lg border border-[var(--color-border)] bg-transparent text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+            />
+          )}
+          <button
+            onClick={() => handleEmail(mode === 'signup')}
+            disabled={loading}
+            className="w-full px-4 py-3 rounded-full bg-[var(--color-primary)] text-white font-semibold hover:opacity-90 disabled:opacity-60 transition-colors"
+          >
+            {loading ? 'Signing in...' : mode === 'signin' ? 'Sign In' : 'Create Account'}
+          </button>
+        </div>
+
+        {error && (
+          <p className="mt-3 text-sm text-red-500 text-center">{error}</p>
+        )}
+
+        <p className="mt-6 text-sm text-[var(--color-text-muted)] text-center">
+          {mode === 'signin'
+            ? "Don't have an account?"
+            : 'Already have an account?'}
+          <button
+            onClick={() => setMode(mode === 'signin' ? 'signup' : 'signin')}
+            className="ml-1 text-[var(--color-primary)] font-semibold hover:underline"
+          >
+            {mode === 'signin' ? 'Create account' : 'Sign in'}
+          </button>
+        </p>
+      </div>
+    </div>
+  )
+}
