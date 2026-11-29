@@ -11,6 +11,7 @@
   --surface-elevated: #24103d;
   --header-bg: rgb(22 7 38 / 0.85);
   --hero-overlay: rgb(18 7 31 / 0.8);
+  --hero-image-scrim: rgb(18 7 31 / 0.55);
   --border: #7c3aed40;
   --ink: #f3e8ff;
   --ink-muted: #a78bfa;
@@ -66,6 +67,7 @@ html[data-theme="light"] {
   --surface-elevated: #ffffff;
   --header-bg: rgb(255 255 255 / 0.88);
   --hero-overlay: rgb(248 245 255 / 0.72);
+  --hero-image-scrim: rgb(248 245 255 / 0.5);
   --border: #ded2f4;
 
   /* Ink is tinted towards violet so text never reads as flat grey */

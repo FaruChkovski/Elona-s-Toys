@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 export default function Delivery() {
   return (
     <section className="py-16 px-4">
-      <div className="max-w-3xl mx-auto">
+      <div className="w-full">
         <div className="text-center mb-12">
           <h1 className="text-3xl md:text-4xl font-fredoka font-bold text-[var(--purple-primary)] mb-4">
             Delivery Info

@@ -1,6 +1,5 @@
 'use client'
 
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { motion } from 'motion/react'
@@ -8,12 +7,6 @@ import { BlurFade } from '@/components/motion-presets/BlurFade'
 import { StaggerContainer } from '@/components/motion-presets/StaggerContainer'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
-
-export const metadata: Metadata = {
-  title: 'About Us — Elona\'s Toys',
-  description:
-    "Elona's Toys is your one-stop kids store in Khaldeh, Lebanon — right beside Rammal Supermarket. Quality toys for ages 0–12 Months through 9+ Years, delivered across Lebanon.",
-}
 
 const WHATSAPP_URL = 'https://wa.me/96178702712'
 const INSTAGRAM_URL = 'https://www.instagram.com/elonastoys/'
@@ -27,7 +20,7 @@ const HOURS = 'Monday – Sunday, 9:00 AM – 9:30 PM'
 export default function About() {
   return (
     <section className="px-4 py-16">
-      <BlurFade className="max-w-4xl mx-auto">
+      <BlurFade className="w-full">
         {/* Hero intro */}
         <div className="flex flex-col lg:flex-row items-center gap-12 mb-16 text-center lg:text-left">
           <div className="lg:shrink-0">

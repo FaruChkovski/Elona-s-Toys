@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { prisma } from '@/lib/prisma'
 import { BlurFade } from '@/components/motion-presets/BlurFade'
 import { StaggerContainer } from '@/components/motion-presets/StaggerContainer'
-import { HeroEmoji } from '@/components/ui/hero-emoji'
+import { HeroCarousel } from '@/components/ui/hero-carousel'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { ProductCard, type ProductCardProduct } from '@/components/ui/product-card'
@@ -45,36 +45,15 @@ export default async function Home() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative flex min-h-[70dvh] items-center overflow-hidden px-4 py-20">
-        <div className="absolute inset-0 bg-[var(--hero-overlay)]" aria-hidden="true" />
-        <BlurFade className="relative mx-auto max-w-5xl text-center">
-          <div className="mb-6"><HeroEmoji /></div>
-          <h1 className="mb-6 bg-gradient-to-r from-[var(--purple-soft)] to-[var(--purple-primary)] bg-clip-text font-fredoka text-4xl font-bold tracking-tighter text-transparent md:text-7xl">
-            Elona&apos;s Toys
-          </h1>
-          <p className="mx-auto mb-10 max-w-2xl text-lg text-[var(--ink-muted)] md:text-xl">
-            Your One-Stop Kids Store — Toys &amp; Essentials — Quality You Can Trust
-          </p>
-          <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <Button asChild variant="default" size="lg">
-              <Link href="/catalog">Shop Toys</Link>
-            </Button>
-            <Button asChild variant="success" size="lg">
-              <a href="https://wa.me/96178702712" target="_blank" rel="noopener noreferrer">
-                WhatsApp Us
-              </a>
-            </Button>
-          </div>
-        </BlurFade>
-      </section>
+      {/* Hero — shadcn carousel over an animated canvas banner */}
+      <HeroCarousel />
 
       {/* Watchlist — client view reads the shared watchlist context */}
       <WatchlistView />
 
       {/* Special Offers */}
       <section className="px-4 py-20">
-        <div className="mx-auto max-w-6xl">
+        <div className="w-full">
           <div className="mb-12 text-center">
             <BlurFade>
               <h2 className="mb-2 font-fredoka text-3xl font-bold text-[var(--purple-soft)] md:text-4xl">
@@ -103,7 +82,7 @@ export default async function Home() {
 
       {/* Categories */}
       <section className="px-4 py-20">
-        <div className="mx-auto max-w-6xl">
+        <div className="w-full">
           <div className="mb-12 text-center">
             <BlurFade>
               <h2 className="mb-2 font-fredoka text-3xl font-bold text-[var(--purple-soft)] md:text-4xl">
@@ -131,7 +110,7 @@ export default async function Home() {
 
       {/* Socials */}
       <section className="bg-[var(--bg-subtle)] px-4 py-20">
-        <div className="mx-auto max-w-6xl text-center">
+        <div className="w-full text-center">
           <BlurFade>
             <h2 className="mb-4 font-fredoka text-3xl font-bold text-[var(--purple-soft)] md:text-4xl">
               Follow Us
@@ -155,7 +134,7 @@ export default async function Home() {
 
       {/* Customer Feedbacks */}
       <section className="px-4 py-20">
-        <div className="mx-auto max-w-6xl">
+        <div className="w-full">
           <div className="mb-12 text-center">
             <BlurFade>
               <h2 className="mb-2 font-fredoka text-3xl font-bold text-[var(--purple-soft)] md:text-4xl">
@@ -186,7 +165,7 @@ export default async function Home() {
 
       {/* Location */}
       <section className="px-4 py-20">
-        <div className="mx-auto max-w-6xl">
+        <div className="w-full">
           <div className="mb-12 text-center">
             <BlurFade>
               <h2 className="mb-2 font-fredoka text-3xl font-bold text-[var(--purple-soft)] md:text-4xl">
@@ -195,7 +174,7 @@ export default async function Home() {
               <p className="text-[var(--ink-muted)]">Find us in Khaldeh, right beside Rammal Supermarket.</p>
             </BlurFade>
           </div>
-          <Card className="mx-auto max-w-md p-8 text-center">
+          <Card className="w-full p-8 text-center">
             <span className="mb-4 block text-4xl" aria-hidden="true">📍</span>
             <h3 className="mb-2 font-fredoka text-xl font-bold text-[var(--purple-soft)]">Elona&apos;s Toys</h3>
             <p className="mb-2">Khaldeh, facing/beside Rammal Supermarket<br />(QFPH+QQV, Khalde), Lebanon</p>

@@ -39,7 +39,7 @@ export default async function ProductDetail({
   if (!product) {
     return (
       <section className="py-20 px-4">
-        <div className="max-w-xl mx-auto text-center">
+        <div className="w-full text-center">
           <h1 className="text-3xl font-fredoka font-bold text-[var(--purple-primary)] mb-4">
             Product not found
           </h1>
@@ -59,7 +59,7 @@ export default async function ProductDetail({
 
   return (
     <section className="py-12 px-4">
-      <div className="max-w-5xl mx-auto">
+      <div className="w-full">
         <nav className="mb-8">
           <a
             href="/catalog"

@@ -21,18 +21,18 @@ export function WatchlistView({ className = 'px-4 py-20' }: { className?: string
 
   return (
     <section className={className}>
-      <div className="mx-auto max-w-6xl">
+      <div className="w-full">
         <div className="mb-8 text-center">
           <h2 className="mb-3 font-fredoka text-3xl font-bold text-[var(--purple-soft)] md:text-4xl">
             Your Watchlist
           </h2>
-          <p className="mx-auto max-w-xl text-[var(--ink-muted)]">
+          <p className="w-full text-[var(--ink-muted)]">
             Save toys you love and get notified when they&apos;re on offer.
           </p>
         </div>
 
         {items.length === 0 ? (
-          <div className="mx-auto flex max-w-sm flex-col items-center rounded-3xl border border-[var(--border)] bg-[var(--surface)]/70 p-8 py-16 text-center backdrop-blur-sm">
+          <div className="mx-auto flex w-full flex-col items-center rounded-3xl border border-[var(--border)] bg-[var(--surface)]/70 p-8 py-16 text-center backdrop-blur-sm">
             <div className="relative mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-[var(--bg-tint)]/70 ring-1 ring-[var(--purple-primary)]/25">
               <Heart
                 className="h-12 w-12 fill-[var(--berry-accent)] text-[var(--berry-accent)] drop-shadow-[0_0_18px_var(--glow-berry)]"

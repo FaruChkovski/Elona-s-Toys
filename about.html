@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Elona's Toys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Cairo:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/css/stars.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+<header>
+  <div class="header-left">
+    <a href="index.html" class="logo">
+      <picture>
+        <source srcset="assets/logo.webp" type="image/webp">
+        <img src="assets/logo.png" alt="Elona's Toys logo">
+</picture>
+      <span class="brand-text">
+        <span class="c1">E</span><span class="c2">l</span><span class="c3">o</span><span class="c4">n</span><span class="c5">a</span><span class="c6">'</span><span class="c7">s</span>
+        <span class="c7"> </span><span class="c8">T</span><span class="c9">o</span><span class="c10">y</span><span class="c11">s</span>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="catalog.html" data-i18n="nav.catalog">Catalog</a>
+      <a href="about.html" data-i18n="nav.about">About Us</a>
+      <a href="watchlist.html" data-i18n="nav.watchlist">Watchlist</a>
+      <a href="delivery.html" data-i18n="nav.delivery">Delivery Info</a>
+    </nav>
+  </div>
+  <div class="header-right">
+    <button class="search-trigger" id="searchTrigger" title="Search">🔍</button>
+    <div class="cart-badge" id="cartBadge" title="Your Cart">🛒<span class="cart-count" id="cartCount">0</span></div>
+    <button class="theme-toggle" id="themeToggle" title="Dark/Light Mode">🌙</button>
+    <button class="lang-toggle" id="langToggle" title="English / Arabic">EN / AR</button>
+    <a href="https://wa.me/96178702712" class="whatsapp-cta whatsapp-icon-btn" target="_blank" aria-label="WhatsApp" data-whatsapp="true"><img src="assets/icons/whatsapp.png" alt="WhatsApp"></a>
+    <button id="authBtn" class="auth-btn" data-i18n="auth.signIn">Sign In / Join</button>
+    <button class="mobile-menu-toggle" title="Menu">☰</button>
+  </div>
+</header>
+
+<main class="container py-48">
+  <div style="max-width:900px; margin:0 auto;">
+    <div class="card fade-in" style="padding:48px 32px; text-align:center;">
+      <div style="font-size:4rem; margin-bottom:24px;">🧸</div>
+      <h1 data-i18n="nav.about" style="font-family:var(--font-heading); font-size:2.5rem; margin-bottom:16px;">About Us</h1>
+      <p style="font-size:1.1rem; color:var(--color-text-muted); line-height:1.8; margin-bottom:24px;">
+        Elona's Toys is your one-stop kids store in Khaldeh, Lebanon — right beside Rammal Supermarket. We believe every child deserves toys that spark joy, imagination, and learning.
+      </p>
+      <p style="font-size:1.1rem; color:var(--color-text-muted); line-height:1.8; margin-bottom:32px;">
+        From cuddly teddy bears to educational STEM kits, we handpick quality toys for ages 0–12 Months through 9+ Years. We deliver across Lebanon and accept Whish Money or Pay Upon Delivery.
+      </p>
+
+      <div style="margin-top:32px; display:flex; gap:20px; justify-content:center; flex-wrap:wrap;">
+        <a href="https://wa.me/96178702712" class="btn btn-whatsapp" target="_blank" data-whatsapp="true">
+          <img src="assets/icons/whatsapp.png" alt="WhatsApp">Message on WhatsApp
+        </a>
+        <a href="catalog.html" class="btn btn-primary">Shop Now</a>
+      </div>
+    </div>
+
+    <!-- Instagram section -->
+    <section id="instagram" class="about-section">
+      <h2>📸 Follow Us on Instagram</h2>
+      <p class="about-guide">
+        See our toys in action — unboxings, playtime, new arrivals, and customer shoutouts. We post fresh videos daily with toys for ages 0–12 Months through 9+ Years.<br><br>
+        <strong>Guide:</strong> Tap "Open on Instagram" below, then hit Follow so you never miss a restock or special offer. Tag <strong>@elonastoys</strong> in your toy photos for a chance to be featured!
+      </p>
+      <div class="about-actions">
+        <a href="https://www.instagram.com/elonastoys/" class="btn btn-instagram" target="_blank">
+          <img class="mini-logo" src="assets/icons/instagram.png" alt="Instagram">Open on Instagram
+        </a>
+        <a href="catalog.html" class="btn btn-primary">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- TikTok section -->
+    <section id="tiktok" class="about-section">
+      <h2>🎵 Follow Us on TikTok</h2>
+      <p class="about-guide">
+        Short, fun videos of our best toys — squishies, dolls, ride-ons, STEM kits, and more. Watch kids play, see toy demos, and catch behind-the-scenes from Khaldeh.<br><br>
+        <strong>Guide:</strong> Tap "Open on TikTok" below, then Follow @elonas.toys. Like and comment on your favorite toys to let us know what to restock next!
+      </p>
+      <div class="about-actions">
+        <a href="https://www.tiktok.com/@elonas.toys" class="btn btn-tiktok" target="_blank">
+          <img class="mini-logo" src="assets/icons/tiktok.png" alt="TikTok">Open on TikTok
+        </a>
+        <a href="catalog.html" class="btn btn-primary">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- Location section -->
+    <section id="location" class="about-section">
+      <h2>🗺️ Visit Us in Khaldeh</h2>
+      <p class="about-guide">
+        Find us in Khaldeh, right beside Rammal Supermarket (QFPH+QQV, Khalde), Lebanon.<br><br>
+        <strong>Hours:</strong> Monday – Sunday, 9:00 AM – 9:30 PM<br>
+        <strong>Phone:</strong> +961 78 702 712<br>
+        <strong>Delivery:</strong> Available across Lebanon — Whish Money or Pay Upon Delivery.<br><br>
+        <strong>Guide:</strong> Tap "Open in Maps" below for turn-by-turn directions, or call ahead to check stock before you visit.
+      </p>
+      <div class="about-actions">
+        <a href="https://maps.app.goo.gl/q7bAm5MAj171wZNE6" class="btn btn-accent" target="_blank">
+          🗺️ Open in Google Maps
+        </a>
+        <a href="catalog.html" class="btn btn-primary">Shop Now</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Search Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">×</button>
+    <h2>Search Toys</h2>
+    <div class="search-form">
+      <input type="text" id="modalSearchInput" placeholder="Search by name, age, or category...">
+    </div>
+    <div style="font-weight:600; margin-bottom:12px;" data-i18n="filter.age">Filter by Age</div>
+    <div class="filter-chips" id="modalAgeFilterContainer"></div>
+    <div style="font-weight:600; margin-top:16px; margin-bottom:12px;" data-i18n="filter.category">Filter by Category</div>
+    <div class="filter-chips" id="modalCategoryFilterContainer"></div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3 data-i18n="cart.title">Your Cart</h3>
+    <button class="btn btn-ghost btn-sm" onclick="document.getElementById('cartDrawer').classList.remove('open')">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Total: <span id="cartTotal">$0</span></div>
+    <button class="btn btn-accent w-full mb-16" id="whatsappCheckout" data-i18n="cart.checkout">Checkout via WhatsApp</button>
+    <button class="btn btn-ghost w-full" id="copyNumberBtn" title="Copy WhatsApp number">📋 Copy Number (+961 78 702 712)</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">Added to cart 🧸</div>
+
+<!-- Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCLZoTt71I-O0lSrCNlzM_i6Sk1eyFrF-8",
+    authDomain: "elona-s-toys.firebaseapp.com",
+    projectId: "elona-s-toys",
+    storageBucket: "elona-s-toys.firebasestorage.app",
+    messagingSenderId: "10036951846",
+    appId: "1:10036951846:web:c9afbaf08502bab26537",
+    measurementId: "G-6LVQER9NW1"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  window.firebaseAuth = getAuth(app);
+  await setPersistence(window.firebaseAuth, browserLocalPersistence);
+  window.firebaseDb = getFirestore(app);
+</script>
+<script type="module" src="app.js"></script>
+
+<!-- Auth Modal -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal" style="max-width:420px;">
+    <button class="modal-close" id="authModalClose">×</button>
+    <div id="authFormSignIn" style="display:none;">
+      <h2 data-i18n="auth.signIn">Sign In</h2>
+      <p data-i18n="auth.signInWithGoogle">Continue with Google</p>
+      <div style="display:flex; justify-content:center; margin:24px 0;">
+        <button id="authGoogleBtn" class="icon-btn" aria-label="Sign in with Google">
+          <img src="assets/icons/google.png" alt="Google">
+        </button>
+      </div>
+      <hr style="margin:16px 0; border:none; border-top:1px solid var(--color-border);">
+      <p style="font-size:0.85rem; color:var(--color-text-muted); margin-bottom:12px;" data-i18n="auth.or">or</p>
+      <div style="display:flex; gap:8px; flex-direction:column;">
+        <input id="authEmail" type="email" placeholder="Email" style="padding:12px 16px; border-radius:var(--radius-sm); border:1px solid var(--color-border); background:var(--color-surface); color:var(--color-text); font-size:1rem;">
+        <input id="authPassword" type="password" placeholder="Password" style="padding:12px 16px; border-radius:var(--radius-sm); border:1px solid var(--color-border); background:var(--color-surface); color:var(--color-text); font-size:1rem;">
+      </div>
+      <div style="display:flex; justify-content:center; gap:12px; flex-direction:column; align-items:center;">
+        <button id="authEmailBtn" class="btn btn-primary mb-16" data-i18n="auth.signIn" style="margin-top:12px;">Sign In</button>
+        <button id="authSwitchToSignup" class="btn btn-ghost" data-i18n="auth.createAccount">Create account</button>
+      </div>
+      <p style="font-size:0.85rem; color:var(--color-text-muted); text-align:center;" data-i18n="auth.noAccount">Don't have an account?</p>
+    </div>
+
+    <div id="authFormSignUp" style="display:none;">
+      <h2 data-i18n="auth.createAccount">Create Account</h2>
+      <p data-i18n="auth.signUpWithGoogle">Continue with Google</p>
+      <div style="display:flex; justify-content:center; margin:24px 0;">
+        <button id="authGoogleBtn2" class="icon-btn" aria-label="Sign up with Google">
+          <img src="assets/icons/google.png" alt="Google">
+        </button>
+      </div>
+      <hr style="margin:16px 0; border:none; border-top:1px solid var(--color-border);">
+      <p style="font-size:0.85rem; color:var(--color-text-muted); margin-bottom:12px;" data-i18n="auth.or">or</p>
+      <div style="display:flex; gap:8px; flex-direction:column;">
+        <input id="authName" type="text" placeholder="Full Name" style="padding:12px 16px; border-radius:var(--radius-sm); border:1px solid var(--color-border); background:var(--color-surface); color:var(--color-text); font-size:1rem;">
+        <input id="authEmail2" type="email" placeholder="Email" style="padding:12px 16px; border-radius:var(--radius-sm); border:1px solid var(--color-border); background:var(--color-surface); color:var(--color-text); font-size:1rem;">
+        <input id="authPassword2" type="password" placeholder="Password" style="padding:12px 16px; border-radius:var(--radius-sm); border:1px solid var(--color-border); background:var(--color-surface); color:var(--color-text); font-size:1rem;">
+      </div>
+      <div style="display:flex; justify-content:center; gap:12px; flex-direction:column; align-items:center;">
+        <button id="authEmailBtn2" class="btn btn-primary mb-8" data-i18n="auth.createAccount">Create Account</button>
+      <div style="margin:12px 0;">
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; cursor:pointer; color:var(--color-text);">
+          <input type="checkbox" id="authMarketing" checked style="accent-color:var(--color-primary);">
+          <span data-i18n="auth.marketing">I'd like to hear about offers</span>
+        </label>
+      </div>
+      <p style="font-size:0.85rem; color:var(--color-text-muted); text-align:center;" data-i18n="auth.haveAccount">Already have an account?</p>
+      <button id="authSwitchToSignIn" class="btn btn-ghost w-full" data-i18n="auth.signIn">Sign In</button>
+    </div>
+
+    <div id="authProfileForm" style="display:none; text-align:center;">
+      <h2 data-i18n="auth.welcome">Welcome to Elona's Toys 🧸</h2>
+      <p data-i18n="auth.completeProfile">Let's complete your profile</p>
+      <div style="display:flex; gap:8px; flex-direction:column; margin:16px 0;">
+        <input id="profileName" type="text" placeholder="Full Name" style="padding:12px 16px; border-radius:var(--radius-sm); border:1px solid var(--color-border); background:var(--color-surface); color:var(--color-text); font-size:1rem;">
+        <input id="profilePhone" type="tel" placeholder="+961 78 xxx xxxx" style="padding:12px 16px; border-radius:var(--radius-sm); border:1px solid var(--color-border); background:var(--color-surface); color:var(--color-text); font-size:1rem;">
+        <input id="profileCity" type="text" placeholder="City / Area in Lebanon" style="padding:12px 16px; border-radius:var(--radius-sm); border:1px solid var(--color-border); background:var(--color-surface); color:var(--color-text); font-size:1rem;">
+      </div>
+      <button id="profileSaveBtn" class="btn btn-primary w-full mb-16" data-i18n="auth.saveProfile">Save & Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- Profile popup -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal" style="max-width:360px;">
+    <button class="modal-close" id="profileModalClose">×</button>
+    <div id="profilePopupContent" style="text-align:center; padding:24px 16px;">
+      <img id="profileAvatar" src="" alt="Profile" style="width:64px; height:64px; border-radius:50%; background:var(--color-border); object-fit:cover; margin:0 auto 12px; display:block; object-position:center;">
+      <h2 id="profileName" style="margin:0 0 4px; font-size:1.25rem;">...</h2>
+      <p id="profileEmail" style="color:var(--color-text-muted); font-size:0.9rem; margin:0 0 16px;">...</p>
+      <hr style="margin:16px 0; border:none; border-top:1px solid var(--color-border);">
+      <div style="display:flex; flex-direction:column; gap:12px; align-items:center;">
+        <button id="profileSwitchBtn" class="btn btn-ghost mb-8">Switch account</button>
+        <button id="profileSignOutBtn" class="btn btn-primary">Sign out</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/js/stars.js" defer></script>
+</body>
+</html>

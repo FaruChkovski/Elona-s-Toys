@@ -35,7 +35,7 @@ export default async function Catalog({
 
   return (
     <section className="px-4 py-16">
-      <div className="mx-auto max-w-6xl">
+      <div className="w-full">
         <div className="mb-10 text-center">
           <BlurFade>
             <h1 className="font-fredoka text-3xl font-bold text-[var(--purple-soft)] md:text-4xl">
