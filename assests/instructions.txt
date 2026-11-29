@@ -1,0 +1,31 @@
+Work on my repository https://github.com/FaruChkovski/Elona-s-Toys (and compare against the live reference https://faruchkovski.github.io/elonas-toys-website/index.html plus UX/visual inspiration from https://www.joyntoyz.com/).
+
+I want a thorough, multi-turn editing session (around 10 structured turns, taking at least 30 minutes of real inspection, implementation, and verification—do NOT rush or merge everything into one sloppy pass).
+
+### Objectives
+1. **Animated Background Colors:** Add smooth, performant animated background color transitions/gradients across the site so it feels playful and lively for a kids' toy store without hurting readability, layout stability, or mobile/desktop performance (respect `prefers-reduced-motion`).
+2. **Popup Sizing & Positioning Fixes:** Audit all modals, drawers, lightboxes, or popups across viewports (mobile, tablet, desktop). Fix awkward sizing, clipping, off-screen placement, z-index conflicts, backdrop behavior, and keyboard/Escape/outside-click handling.
+3. **High-Value UX & Polish Additions (Your Recommendations):** Inspect the current codebase and reference sites (`https://www.joyntoyz.com/` and `https://faruchkovski.github.io/elonas-toys-website/index.html`), propose practical improvements that fit a kids' toy store storefront/Linktree experience (for example: cleaner category/age filter chips or quick-view polish, clearer CTA hierarchy, smoother card hover/focus states, or accessible contrast and asset path checks), and implement the highest-impact ones cleanly.
+
+### Workflow, Skills & Subagents Strategy
+- **Use skills & workflows deliberately:** Check and apply any relevant skills/workflows you have for frontend/web UI, visual design/animation, debugging/QA, and git/file workflows. Treat each phase as a distinct workflow stage with explicit checks before moving on.
+- **Spawn specialized subagents in parallel where helpful:**
+  - *UI/Animation Subagent:* Inspect CSS/JS structure, design tokens, and build smooth background color animations and motion polish.
+  - *Popup & Layout QA Subagent:* Trace every popup/modal trigger, CSS rule, viewport size, and positioning edge case.
+  - *Reference & UX Audit Subagent:* Compare `Elona-s-Toys` against `https://faruchkovski.github.io/elonas-toys-website/index.html` and `https://www.joyntoyz.com/` to identify visual/UX wins and broken links/assets.
+- Synthesize subagent findings yourself, resolve any conflicts, and keep changes modular and easy to review.
+
+### Pacing & Multi-Turn Execution Plan (~10 Turns, 30+ Mins)
+Pace your work across roughly 10 turns so each step gets real attention, testing, and refinement:
+- **Turn 1 — Repo & Reference Recon:** Map the repo tree, tech stack, stylesheets, scripts, and assets; inspect `https://faruchkovski.github.io/elonas-toys-website/index.html` and `https://www.joyntoyz.com/` for layout/UX cues.
+- **Turn 2 — Parallel Subagent Audit:** Run subagents to audit popups/modals, background/color system, and UX gaps; summarize exact root causes before editing.
+- **Turn 3 — Popup Architecture & Positioning Fix (Pass 1):** Fix popup sizing (`max-width`, `max-height`, viewport units, responsive rules) and positioning (centering, safe margins, scroll lock/inner scroll).
+- **Turn 4 — Popup Edge Cases & Interaction Polish (Pass 2):** Verify open/close states, focus/backdrop/z-index behavior, and mobile vs. desktop behavior.
+- **Turn 5 — Animated Background Colors (Pass 1):** Implement the animated background color layers/keyframes/CSS variables cleanly behind content without text-contrast issues.
+- **Turn 6 — Background Motion Tuning & Reduced-Motion Guard:** Tune color stops, animation speed/easing, GPU/compositor friendliness, and `prefers-reduced-motion` fallbacks.
+- **Turn 7 — High-Impact UX & Toy Store Enhancements:** Add your recommended UX/UI upgrades inspired by JoynToyz and the existing site (e.g., clearer navigation/CTA flow, card/badge polish, or missing asset/link fixes).
+- **Turn 8 — Cross-View Verification & Bug Hunt:** Re-check all modified files for syntax errors, broken paths, overlapping elements, or regressions.
+- **Turn 9 — Refinement & Diff Review:** Tighten code cleanliness, remove dead rules/unused experiments, and inspect the full set of changes.
+- **Turn 10 — Final Summary & Handoff:** Present what changed, why each UX addition was chosen, any remaining manual browser checks, and exact commands/steps to run or deploy.
+
+Start **Turn 1** now: inspect the repository structure and key files, and fetch/examine the two reference URLs so we have full context before making edits.

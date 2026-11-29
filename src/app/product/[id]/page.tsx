@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { query } from '@/lib/db'
+import { AddToCartButton } from '@/components/ui/add-to-cart-button'
+import { ProductGallery } from '@/components/ui/product-gallery'
 
 export const dynamic = 'force-dynamic'
 
@@ -59,11 +60,6 @@ export default async function ProductDetail({
     )
   }
 
-  const firstImage =
-    Array.isArray(product.images) && product.images.length > 0
-      ? product.images[0]
-      : null
-
   return (
     <section className="py-12 px-4">
       <div className="max-w-5xl mx-auto">
@@ -78,37 +74,11 @@ export default async function ProductDetail({
 
         <div className="lg:grid lg:grid-cols-2 lg:gap-8">
           {/* Image gallery */}
-          <div className="space-y-4 lg:col-span-1">
-            {firstImage ? (
-              <Image
-                src={firstImage}
-                alt={product.name}
-                width={1200}
-                height={1200}
-                className="w-full h-64 object-cover rounded-2xl border border-[var(--color-border)]"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-            ) : (
-              <div className="w-full h-64 rounded-2xl bg-[var(--color-border)] flex items-center justify-center text-5xl">
-                🧸
-              </div>
-            )}
-            {Array.isArray(product.images) && product.images.length > 1 && (
-              <div className="grid grid-cols-3 gap-3">
-                {product.images.slice(1).map((img, i) => (
-                  <Image
-                    key={i}
-                    src={img}
-                    alt=""
-                    width={300}
-                    height={300}
-                    className="w-full h-20 object-cover rounded-lg border border-[var(--color-border)] hover:opacity-80 transition-opacity cursor-pointer"
-                    sizes="(max-width: 1024px) 33vw, 15vw"
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+          <ProductGallery
+            images={product.images}
+            name={product.name}
+            altPrefix=""
+          />
 
           {/* Product info */}
           <div className="lg:col-span-1 space-y-6">
@@ -152,6 +122,13 @@ export default async function ProductDetail({
               </div>
             )}
             <div className="pt-6 space-y-3">
+              <AddToCartButton
+                id={product.id}
+                name={product.name}
+                price={product.price}
+                image={Array.isArray(product.images) ? product.images[0] : null}
+                className="w-full"
+              />
               <a
                 href={`https://wa.me/96178702712?text=Hi%20Elona's%20Toys%2C%20I%20am%20interested%20in%20${encodeURIComponent(product.name)}%20(%24${product.price})`}
                 target="_blank"

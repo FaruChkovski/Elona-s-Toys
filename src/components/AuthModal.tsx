@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { signInWithGoogle, signInWithEmail, signUpWithEmail, logout, currentUser } from '@/lib/auth'
+import { lockScroll, trapFocus } from '@/components/ui/overlay-utils'
 
 export function AuthModal({ open, onClose, user }: { open: boolean; onClose: () => void; user: any }) {
   const [mode, setMode] = useState<'signin' | 'signup'>('signin')
@@ -10,6 +11,17 @@ export function AuthModal({ open, onClose, user }: { open: boolean; onClose: () 
   const [name, setName] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const modalRef = useRef<HTMLDivElement>(null)
+
+  const handleKeyDown = useCallback((e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }, [onClose])
+
+  useEffect(() => {
+    if (!open) return
+    const unlock = lockScroll()
+    const restore = trapFocus(modalRef.current!, onClose)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => { unlock(); restore(); document.removeEventListener('keydown', handleKeyDown) }
+  }, [open, handleKeyDown])
 
   if (!open) return null
 
@@ -49,11 +61,19 @@ export function AuthModal({ open, onClose, user }: { open: boolean; onClose: () 
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={onClose}>
+    <div
+      ref={modalRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+      onClick={onClose}
+      onKeyDown={(e) => handleKeyDown(e.nativeEvent)}
+    >
       <div
-        className="max-w-md w-full bg-[var(--color-surface)] rounded-2xl p-6 border border-[var(--color-border)] shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
+        id="auth-modal-title"
+        className="max-w-md w-full max-h-[90dvh] overflow-y-auto bg-[var(--color-surface)] rounded-2xl p-6 border border-[var(--color-border)] shadow-2xl"
+        onClick={(e) => e.stopPropagation()}>
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-xl font-heading text-[var(--color-primary)]">
             {mode === 'signin' ? 'Sign In' : 'Create Account'}

@@ -43,3 +43,78 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
 }
+
+/* ============================================================
+   Animated background layer — Elona's Toys
+   Soft, slow-moving gradient blobs painted behind all content.
+   Compositor-friendly: fixed layer, only repaint-level properties
+   animated (background-position, a registered angle custom prop),
+   zero layout-affecting properties → no layout thrashing.
+   ============================================================ */
+
+:root {
+  --bg-angle: 0deg;
+}
+
+@property --bg-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* position: relative makes body the containing block; the
+   pseudo-layer is fixed to the viewport and stays behind content. */
+body {
+  position: relative;
+}
+
+/* Full-bleed layer behind Header + children (z-index: -1).
+   Blurred radial blobs drift across a slowly rotating gradient:
+   playful for kids, cheap to composite, never touches layout. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -12% -12% -12% -12%;
+  z-index: -1;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at var(--bg-x, 25%) var(--bg-y, 30%),
+      color-mix(in srgb, var(--color-primary) 65%, transparent),
+      transparent 50%),
+    radial-gradient(circle at var(--bg-x2, 75%) var(--bg-y2, 70%),
+      color-mix(in srgb, var(--color-accent) 55%, transparent),
+      transparent 50%),
+    linear-gradient(var(--bg-angle), var(--color-surface), var(--color-primary));
+  background-size: 300% 300%;
+  animation:
+    bg-drift 20s ease-in-out infinite alternate,
+    bg-spin 14s linear infinite;
+  will-change: background-position, transform;
+  filter: blur(52px);
+  transform: scale(1.2);
+}
+
+@keyframes bg-drift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+@keyframes bg-spin {
+  from { --bg-angle: 0deg; }
+  to { --bg-angle: 360deg; }
+}
+
+/* Reduced motion: static soft backdrop, no animation whatsoever. */
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+    filter: blur(40px);
+    transform: scale(1);
+    background-image: linear-gradient(
+      135deg,
+      var(--color-surface),
+      color-mix(in srgb, var(--color-primary) 35%, var(--color-surface))
+    );
+    background-size: auto;
+  }
+}

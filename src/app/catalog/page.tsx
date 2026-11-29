@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 import { query } from '@/lib/db'
+import { AddToCartButton } from '@/components/ui/add-to-cart-button'
 
 export const dynamic = 'force-dynamic'
 
@@ -141,21 +143,23 @@ export default async function Catalog({ searchParams }: { searchParams: { catego
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {products.length > 0 ? (
             products.map((p) => (
-              <div key={p.id} className="card p-4 flex flex-col">
-                {Array.isArray(p.images) && p.images[0] ? (
-                  <Image
-                    src={p.images[0]}
-                    alt={p.name}
-                    width={600}
-                    height={600}
-                    className="w-full h-40 object-cover rounded-lg mb-4"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  />
-                ) : (
-                  <div className="w-full h-40 rounded-lg bg-[var(--color-border)] mb-4 flex items-center justify-center text-4xl">
-                    🧸
-                  </div>
-                )}
+              <div key={p.id} className="card p-4 flex flex-col hover:scale-[1.02] transition-transform duration-200 border-[var(--color-border)] hover:border-[var(--color-primary)]">
+                <Link href={`/product/${p.id}`} className="block">
+                  {Array.isArray(p.images) && p.images[0] ? (
+                    <Image
+                      src={p.images[0]}
+                      alt={p.name}
+                      width={600}
+                      height={600}
+                      className="w-full h-40 object-cover rounded-lg mb-4"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+                  ) : (
+                    <div className="w-full h-40 rounded-lg bg-[var(--color-border)] mb-4 flex items-center justify-center text-4xl">
+                      🧸
+                    </div>
+                  )}
+                </Link>
                 <h3 className="text-lg font-heading text-[var(--color-primary)] mb-1 line-clamp-1">{p.name}</h3>
                 <p className="text-[var(--color-text-muted)] text-sm mb-3">{p.ageBracket} · {p.category}</p>
                 <div className="mt-auto flex items-center justify-between">
@@ -166,6 +170,7 @@ export default async function Catalog({ searchParams }: { searchParams: { catego
                     {p.stock}
                   </span>
                 </div>
+                <AddToCartButton id={p.id} name={p.name} price={p.price} image={Array.isArray(p.images) ? p.images[0] : null} className="mt-4 w-full" />
               </div>
             ))
           ) : (
