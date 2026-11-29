@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { BlurFade } from '@/components/motion-presets/BlurFade'
 import { StaggerContainer } from '@/components/motion-presets/StaggerContainer'
 import { Button } from '@/components/ui/button'
+import { Card, CardTitle } from '@/components/ui/card'
 
 export const metadata: Metadata = {
   title: 'About Us — Elona\'s Toys',
@@ -22,173 +23,230 @@ const HOURS = 'Monday – Sunday, 9:00 AM – 9:30 PM'
 
 export default function About() {
   return (
-    <section className="py-16 px-4">
-      <BlurFade className="max-w-3xl mx-auto">
-        <div className="text-center mb-12">
-          <div className="text-4xl mb-4">🧸</div>
-          <h1 className="text-3xl md:text-4xl font-fredoka font-bold text-[var(--purple-primary)] mb-4">
+    <section className="px-4 py-16">
+      <BlurFade className="max-w-4xl mx-auto">
+        {/* Hero intro */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[var(--purple-primary)]/10 text-[var(--purple-primary)] mb-6 ring-2 ring-[var(--purple-primary)]/20">
+            <span className="text-4xl">🧸</span>
+          </div>
+          <h1 className="font-heading text-4xl md:text-5xl font-bold text-[var(--ink)] mb-4 tracking-tight">
             About Us
           </h1>
-          <p className="text-lg text-[var(--ink-muted)] leading-relaxed">
-            Elona\'s Toys is your one-stop kids store in Khaldeh, Lebanon — right beside Rammal Supermarket. We believe every child deserves toys that spark joy, imagination, and learning.
+          <p className="text-lg text-[var(--ink-muted)] leading-relaxed max-w-2xl mx-auto">
+            Elona\'s Toys is your one-stop kids store in Khaldeh, Lebanon — right beside Rammal
+            Supermarket. We believe every child deserves toys that spark joy, imagination, and
+            learning.
           </p>
-          <p className="text-lg text-[var(--ink-muted)] leading-relaxed">
-            From cuddly teddy bears to educational STEM kits, we handpick quality toys for ages 0–12 Months through 9+ Years. We deliver across Lebanon and accept Whish Money or Pay Upon Delivery.
+          <p className="text-lg text-[var(--ink-muted)] leading-relaxed max-w-2xl mx-auto mt-4">
+            From cuddly teddy bears to educational STEM kits, we handpick quality toys for ages
+            0–12 Months through 9+ Years. We deliver across Lebanon and accept Whish Money or Pay
+            Upon Delivery.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+          <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="Button-whatsapp"
-              data-whatsapp="true"
+              className="inline-flex items-center gap-2"
             >
-              <Button size="sm" className="flex items-center gap-2 bg-[#25D366] hover:bg-[#128C7E]">
-                <span>📱</span> Message on WhatsApp
+              <Button size="sm" className="bg-[#25D366] hover:bg-[#128C7E] text-white shadow-lg shadow-[var(--shadow-berry)]">
+                📱 Message on WhatsApp
               </Button>
             </a>
-            <Link href="/catalog" className="Button-primary">
+            <Link href="/catalog">
               <Button size="sm">Shop Now</Button>
             </Link>
           </div>
         </div>
 
-        <StaggerContainer className="grid lg:grid-cols-2 gap-12">
-          <div className="space-y-6">
-            <h2 className="text-2xl font-fredoka font-bold text-[var(--purple-primary)]">
-              Our Story
-            </h2>
-            <p className="text-[var(--ink)] leading-relaxed">
-              Elona\'s Toys is your one-stop kids store, bringing quality toys
-              and essentials to families across Lebanon. From teddy bears to
-              educational games, we handpick every item with care.
-            </p>
-            <h2 className="text-2xl font-fredoka font-bold text-[var(--purple-primary)] mt-8">
-              Why Choose Us
-            </h2>
-            <ul className="space-y-4 text-[var(--ink)] leading-relaxed">
-              <li className="flex items-start gap-3">
-                <span className="text-[var(--purple-primary)]">✓</span>
-                Quality toys you can trust
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-[var(--purple-primary)]">✓</span>
-                Delivery across Lebanon
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-[var(--purple-primary)]">✓</span>
-                Easy WhatsApp ordering
-              </li>
-            </ul>
+        {/* Story + card side by side */}
+        <StaggerContainer className="grid lg:grid-cols-2 gap-12 items-start">
+          <div className="space-y-8">
+            <div className="space-y-4">
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-[var(--purple-primary)] flex items-center gap-2">
+                <span>✨</span> Our Story
+              </h2>
+              <p className="text-[var(--ink)] leading-relaxed">
+                Elona\'s Toys is your one-stop kids store, bringing quality toys and essentials to
+                families across Lebanon. From teddy bears to educational games, we handpick every
+                item with care.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-[var(--purple-primary)] flex items-center gap-2">
+                <span>🌟</span> Why Choose Us
+              </h2>
+              <ul className="space-y-3 text-[var(--ink)] leading-relaxed">
+                <li className="flex items-start gap-3">
+                  <span className="text-[var(--purple-primary)]">✓</span>
+                  Quality toys you can trust
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-[var(--purple-primary)]">✓</span>
+                  Delivery across Lebanon
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-[var(--purple-primary)]">✓</span>
+                  Easy WhatsApp ordering
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <div className="card p-8 text-center">
-            <span className="text-6xl mb-4 block">🧸</span>
-            <h3 className="text-2xl font-fredoka font-bold text-[var(--purple-primary)] mb-2">
+          <Card className="p-8 text-center border-[var(--purple-primary)]/30 bg-[var(--surface-elevated)] shadow-[var(--shadow-purple)]">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[var(--purple-primary)]/20 text-[var(--purple-primary)] mb-4 ring-2 ring-[var(--purple-primary)]/30">
+              <span className="text-3xl">🧸</span>
+            </div>
+            <CardTitle className="text-[var(--purple-primary)] mb-2">
               Elona\'s Toys
-            </h3>
-            <p className="mb-4">
+            </CardTitle>
+            <p className="text-[var(--ink-muted)] mb-6">
               {ADDRESS_LINE}<br />
               {MAPS_PIN}
             </p>
             <p className="mb-4">
-              <strong>📞 {PHONE}</strong>
+              <strong className="text-[var(--ink)]">📞 {PHONE}</strong>
             </p>
-            <p className="mb-6">{HOURS}</p>
+            <p className="mb-6 text-[var(--ink-muted)]">{HOURS}</p>
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-4 bg-[var(--berry-accent)] text-white rounded-full font-semibold hover:bg-[var(--purple-dark)] transition-colors w-full"
+              className="w-full"
             >
-              WhatsApp Us
+              <Button size="lg" variant="accent" className="w-full">
+                WhatsApp Us
+              </Button>
             </a>
-          </div>
+          </Card>
         </StaggerContainer>
 
-        {/* Instagram section */}
-        <section id="instagram" className="mt-16 about-section">
-          <h2 className="text-2xl font-fredoka font-bold text-[var(--purple-primary)] mb-3">
-            📸 Follow Us on Instagram
-          </h2>
-          <p className="about-guide text-[var(--ink-muted)] leading-relaxed mb-6">
-            See our toys in action — unboxings, playtime, new arrivals, and customer shoutouts. We post fresh videos daily with toys for ages 0–12 Months through 9+ Years.<br /><br />
-            <strong>Guide:</strong> Tap "Open on Instagram" below, then hit Follow so you never miss a restock or special offer. Tag <strong>@elonastoys</strong> in your toy photos for a chance to be featured!
-          </p>
-          <div className="about-actions flex flex-col sm:flex-row gap-3 justify-center">
+        {/* Social sections */}
+        <section id="instagram" className="mt-20 about-section">
+          <SocialCard
+            icon="📸"
+            title="Follow Us on Instagram"
+            iconColor="text-[var(--purple-primary)]"
+            body={
+              <>
+                See our toys in action — unboxings, playtime, new arrivals, and customer shoutouts.
+                We post fresh videos daily with toys for ages 0–12 Months through 9+ Years.
+                <br /><br />
+                <strong className="text-[var(--ink)]">Guide:</strong> Tap "Open on Instagram"
+                below, then hit Follow so you never miss a restock or special offer. Tag{' '}
+                <strong className="text-[var(--ink)]">@elonastoys</strong> in your toy photos for a
+                chance to be featured!
+              </>
+            }
+          >
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-instagram"
+              className="inline-flex items-center gap-2"
             >
-              <Button size="sm" className="flex items-center gap-2 bg-[var(--ink)] hover:bg-[var(--ink-muted)]">
-                <Image src="/icons/instagram.png" alt="Instagram" width={20} height={20} className="shrink-0" />
+              <Button size="sm" variant="outline">
+                <Image src="/icons/instagram.png" alt="Instagram" width={18} height={18} className="shrink-0" />
                 Open on Instagram
               </Button>
             </a>
-            <Link href="/catalog" className="btn btn-primary">
+            <Link href="/catalog" className="ml-auto">
               <Button size="sm">Shop Now</Button>
             </Link>
-          </div>
+          </SocialCard>
         </section>
 
-        {/* TikTok section */}
         <section id="tiktok" className="mt-12 about-section">
-          <h2 className="text-2xl font-fredoka font-bold text-[var(--purple-primary)] mb-3">
-            🎵 Follow Us on TikTok
-          </h2>
-          <p className="about-guide text-[var(--ink-muted)] leading-relaxed mb-6">
-            Short, fun videos of our best toys — squishies, dolls, ride-ons, STEM kits, and more. Watch kids play, see toy demos, and catch behind-the-scenes from Khaldeh.<br /><br />
-            <strong>Guide:</strong> Tap "Open on TikTok" below, then Follow @elonas.toys. Like and comment on your favorite toys to let us know what to restock next!
-          </p>
-          <div className="about-actions flex flex-col sm:flex-row gap-3 justify-center">
+          <SocialCard
+            icon="🎵"
+            title="Follow Us on TikTok"
+            iconColor="text-[var(--berry-accent)]"
+            body={
+              <>
+                Short, fun videos of our best toys — squishies, dolls, ride-ons, STEM kits, and
+                more. Watch kids play, see toy demos, and catch behind-the-scenes from Khaldeh.
+                <br /><br />
+                <strong className="text-[var(--ink)]">Guide:</strong> Tap "Open on TikTok" below,
+                then Follow @elonas.toys. Like and comment on your favorite toys to let us know
+                what to restock next!
+              </>
+            }
+          >
             <a
               href={TIKTOK_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-tiktok"
+              className="inline-flex items-center gap-2"
             >
-              <Button size="sm" className="flex items-center gap-2 bg-black hover:bg-[#0f0f0f]">
-                <Image src="/icons/tiktok.png" alt="TikTok" width={20} height={20} className="shrink-0" />
+              <Button size="sm" variant="outline">
+                <Image src="/icons/tiktok.png" alt="TikTok" width={18} height={18} className="shrink-0" />
                 Open on TikTok
               </Button>
             </a>
-            <Link href="/catalog" className="btn btn-primary">
+            <Link href="/catalog" className="ml-auto">
               <Button size="sm">Shop Now</Button>
             </Link>
-          </div>
+          </SocialCard>
         </section>
 
         {/* Location section */}
         <section id="location" className="mt-12 about-section">
-          <h2 className="text-2xl font-fredoka font-bold text-[var(--purple-primary)] mb-3">
-            🗺️ Visit Us in Khaldeh
-          </h2>
-          <p className="about-guide text-[var(--ink-muted)] leading-relaxed mb-6">
-            Find us in Khaldeh, right beside Rammal Supermarket (QFPH+QQV, Khalde), Lebanon.<br /><br />
-            <strong>Hours:</strong> {HOURS}<br />
-            <strong>Phone:</strong> {PHONE}<br />
-            <strong>Delivery:</strong> Available across Lebanon — Whish Money or Pay Upon Delivery.<br /><br />
-            <strong>Guide:</strong> Tap "Open in Maps" below for turn-by-turn directions, or call ahead to check stock before you visit.
-          </p>
-          <div className="about-actions flex flex-col sm:flex-row gap-3 justify-center">
+          <SocialCard
+            icon="🗺️"
+            title="Visit Us in Khaldeh"
+            iconColor="text-[var(--gold)]"
+            body={
+              <>
+                Find us in Khaldeh, right beside Rammal Supermarket (QFPH+QQV, Khalde), Lebanon.
+                <br /><br />
+                <strong className="text-[var(--ink)]">Hours:</strong> {HOURS}<br />
+                <strong className="text-[var(--ink)]">Phone:</strong> {PHONE}<br />
+                <strong className="text-[var(--ink)]">Delivery:</strong> Available across Lebanon{' '}
+                — Whish Money or Pay Upon Delivery.<br /><br />
+                <strong className="text-[var(--ink)]">Guide:</strong> Tap "Open in Maps" below for
+                turn-by-turn directions, or call ahead to check stock before you visit.
+              </>
+            }
+          >
             <a
               href={MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-accent"
+              className="inline-flex items-center gap-2"
             >
-              <Button size="sm" className="flex items-center gap-2 bg-[var(--purple-primary)] hover:bg-[var(--purple-dark)]">
+              <Button size="sm" variant="accent">
                 <span>🗺️</span> Open in Google Maps
               </Button>
             </a>
-            <Link href="/catalog" className="btn btn-primary">
+            <Link href="/catalog" className="ml-auto">
               <Button size="sm">Shop Now</Button>
             </Link>
-          </div>
+          </SocialCard>
         </section>
       </BlurFade>
     </section>
+  )
+}
+
+interface SocialCardProps {
+  icon: string
+  title: string
+  iconColor: string
+  body: React.ReactNode
+  children: React.ReactNode
+}
+
+function SocialCard({ icon, title, iconColor, body, children }: SocialCardProps) {
+  return (
+    <Card className="p-8 border-[var(--border)] bg-[var(--surface-card)] shadow-lg shadow-[var(--shadow-purple)]">
+      <div className="flex items-center gap-3 mb-6">
+        <span className={`${iconColor} text-3xl`}>{icon}</span>
+        <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">{title}</h2>
+      </div>
+      <p className="text-[var(--ink-muted)] leading-relaxed mb-8">{body}</p>
+      <div className="flex flex-col sm:flex-row gap-3 justify-end">{children}</div>
+    </Card>
   )
 }
