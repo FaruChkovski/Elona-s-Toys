@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import { motion } from 'motion/react'
 import { BlurFade } from '@/components/motion-presets/BlurFade'
 import { StaggerContainer } from '@/components/motion-presets/StaggerContainer'
 import { Button } from '@/components/ui/button'
@@ -28,13 +29,26 @@ export default function About() {
         {/* Hero intro */}
         <div className="flex flex-col lg:flex-row items-center gap-12 mb-16 text-center lg:text-left">
           <div className="lg:shrink-0">
-            <Image
-              src="/images/placeholder-bear.png"
-              alt="Elona's Toys bear"
-              width={300}
-              height={250}
-              className="rotate-[30deg] drop-shadow-lg"
-            />
+            <motion.div
+              animate={{
+                y: [0, -20, 0],
+                rotate: [0, 5, 0],
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="inline-block"
+            >
+              <Image
+                src="/images/placeholder-bear.png"
+                alt="Elona's Toys bear"
+                width={300}
+                height={250}
+                className="drop-shadow-lg"
+              />
+            </motion.div>
           </div>
           <div className="flex-1">
             <h1 className="font-heading text-4xl md:text-5xl font-bold text-[var(--ink)] mb-4 tracking-tight">
