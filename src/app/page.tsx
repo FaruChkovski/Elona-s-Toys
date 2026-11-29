@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Heart, Camera, Music2, Sparkles } from 'lucide-react'
+import { Camera, Music2 } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
 import { BlurFade } from '@/components/motion-presets/BlurFade'
 import { StaggerContainer } from '@/components/motion-presets/StaggerContainer'
@@ -8,6 +8,7 @@ import { HeroEmoji } from '@/components/ui/hero-emoji'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { ProductCard, type ProductCardProduct } from '@/components/ui/product-card'
+import { WatchlistView } from '@/components/ui/watchlist-view'
 
 type Product = ProductCardProduct
 
@@ -68,40 +69,8 @@ export default async function Home() {
         </BlurFade>
       </section>
 
-      {/* Watchlist */}
-      <section className="px-4 py-20">
-        <BlurFade>
-          <div className="mx-auto max-w-5xl text-center">
-            <h2 className="mb-3 font-fredoka text-3xl font-bold text-[var(--purple-soft)] md:text-4xl">
-              Your Watchlist
-            </h2>
-            <p className="mx-auto mb-10 max-w-xl text-[var(--ink-muted)]">
-              Save toys you love and get notified when they&apos;re on offer.
-            </p>
-            <div className="mx-auto flex max-w-sm flex-col items-center gap-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)]/70 p-8 backdrop-blur-sm">
-              <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-[var(--bg-tint)]/70 ring-1 ring-[var(--purple-primary)]/25">
-                <Heart
-                  className="h-12 w-12 fill-[var(--berry-accent)] text-[var(--berry-accent)] drop-shadow-[0_0_18px_var(--glow-berry)]"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-                <Sparkles className="absolute -left-1 -top-1 h-6 w-6 text-[var(--gold)]" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="font-fredoka text-lg font-bold text-[var(--purple-soft)]">
-                  Your watchlist is empty
-                </p>
-                <p className="mt-1 text-sm text-[var(--ink-muted)]">
-                  Browse the catalog and tap the heart to save toys.
-                </p>
-              </div>
-              <Button asChild variant="default" size="lg">
-                <Link href="/catalog">Browse Catalog</Link>
-              </Button>
-            </div>
-          </div>
-        </BlurFade>
-      </section>
+      {/* Watchlist — client view reads the shared watchlist context */}
+      <WatchlistView />
 
       {/* Special Offers */}
       <section className="px-4 py-20">
