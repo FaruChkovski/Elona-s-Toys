@@ -1,0 +1,377 @@
+{
+  "store": {
+    "name": "Elona's Toys",
+    "handle": "@elonastoys",
+    "tagline": "Your One-Stop Kids Store — Toys & Essentials — Quality You Can Trust",
+    "location": "Khaldeh, facing/beside Rammal Supermarket (QFPH+QQV, Khalde), Lebanon",
+    "phone": "+961 78 702 712",
+    "whatsapp": "+961 78 702 712",
+    "hours": "Monday – Sunday, 9:00 AM – 9:30 PM",
+    "delivery": "Available across Lebanon",
+    "paymentMethods": [
+      "Whish Money",
+      "Pay Upon Delivery"
+    ],
+    "specialOffers": [
+      "p001",
+      "p002",
+      "p003",
+      "p004",
+      "p007",
+      "p009"
+    ],
+    "offers": {
+      "p001": {
+        "originalPrice": 35
+      },
+      "p002": {
+        "originalPrice": 42
+      },
+      "p003": {
+        "originalPrice": 25
+      },
+      "p004": {
+        "originalPrice": 38
+      },
+      "p007": {
+        "originalPrice": 55
+      },
+      "p009": {
+        "originalPrice": 28
+      }
+    }
+  },
+  "ageBrackets": [
+    "0–12 Months",
+    "1–3 Years",
+    "3–5 Years",
+    "6–8 Years",
+    "9+ Years"
+  ],
+  "categories": [
+    "Baby & Toddler",
+    "Dolls & Pretend Play",
+    "Cars & Action",
+    "Educational & STEM",
+    "Board Games & Puzzles",
+    "Outdoor & Ride-Ons",
+    "Kids Essentials"
+  ],
+  "products": [
+    {
+      "id": "p001",
+      "name": "Teddy Bear Plush",
+      "nameAr": "دباديب قطني",
+      "price": 25,
+      "ageBracket": "0–12 Months",
+      "category": "Baby & Toddler",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Soft cuddly teddy bear — perfect first friend for your little one.",
+      "descriptionAr": "دباديب ناعم ومميز — الصديق الأول المثالي لصغيرك.",
+      "details": "Perfect for newborns and infants. Soft, cuddly, and safe for snuggling. Machine washable on gentle cycle. Suitable for ages 0–12 months."
+    },
+    {
+      "id": "p002",
+      "name": "Building Blocks Set",
+      "nameAr": "مكعبات بناء",
+      "price": 32,
+      "ageBracket": "1–3 Years",
+      "category": "Educational & STEM",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Colorful wooden blocks for stacking, sorting, and early learning.",
+      "descriptionAr": "مكعبات خشبية ملونة للترتيب والتصنيف والتعلم المبكر.",
+      "details": "Stack, sort, and build to develop fine motor skills and early learning. Wash blocks with mild soap and water. Recommended for ages 1–3 years."
+    },
+    {
+      "id": "p003",
+      "name": "Race Car",
+      "nameAr": "سيارة سباق",
+      "price": 18,
+      "ageBracket": "3–5 Years",
+      "category": "Cars & Action",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Zoom around the room with this sturdy die-cast race car.",
+      "descriptionAr": "انطلق في الغرفة مع سيارة السباق المعدنية المتينة هذه.",
+      "details": "Wind up or push and watch it race. Great for hand-eye coordination and active play. Not suitable for children under 3. Ages 3–5 years."
+    },
+    {
+      "id": "p004",
+      "name": "Fashion Doll",
+      "nameAr": "دمية أزياء",
+      "price": 28,
+      "ageBracket": "6–8 Years",
+      "category": "Dolls & Pretend Play",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Stylish doll with changeable outfits for hours of pretend play.",
+      "descriptionAr": "دمية أنيقة مع ملابس قابلة للتغيير لساعات من اللعب التمثيلي.",
+      "details": "Change outfits, style hair, and enjoy hours of pretend play. Ideal for ages 6–8 years. Brush hair gently with a soft brush."
+    },
+    {
+      "id": "p005",
+      "name": "ABC Blocks",
+      "nameAr": "مكعبات الأبجدية",
+      "price": 22,
+      "ageBracket": "0–12 Months",
+      "category": "Educational & STEM",
+      "stock": "Low Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Learn letters and colors with these classic alphabet blocks.",
+      "descriptionAr": "تعلم الحروف والألوان مع مكعبات الأبجدية الكلاسيكية هذه.",
+      "details": "Learn letters, colors, and spelling. Wipe clean with a damp cloth. Ages 0–12 months and up."
+    },
+    {
+      "id": "p006",
+      "name": "Monster Truck",
+      "nameAr": "شاحنة وحش",
+      "price": 35,
+      "ageBracket": "6–8 Years",
+      "category": "Cars & Action",
+      "stock": "Out of Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Big wheels, big fun — the ultimate monster truck for crashing and racing.",
+      "descriptionAr": "عجلات كبيرة، متعة كبيرة — شاحنة وحش نهائية للتحطم والسباق.",
+      "details": "Big wheels for crashing and racing fun. Requires 2 AA batteries (not included). Ages 6–8 years."
+    },
+    {
+      "id": "p007",
+      "name": "Kitchen Play Set",
+      "nameAr": "مجموعة مطبخ لعب",
+      "price": 45,
+      "ageBracket": "3–5 Years",
+      "category": "Dolls & Pretend Play",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Mini kitchen with pots, pans, and play food for little chefs.",
+      "descriptionAr": "مطبخ مصغر مع أواني وأطعمة لعب للطهاة الصغار.",
+      "details": "Mini pots, pans, and play food for little chefs. Encourages imaginative role-play. Wipe clean after use. Ages 3–5 years."
+    },
+    {
+      "id": "p008",
+      "name": "Outdoor Swing Set",
+      "nameAr": "مجموعة أرجوحة خارجية",
+      "price": 120,
+      "ageBracket": "9+ Years",
+      "category": "Outdoor & Ride-Ons",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Backyard swing set with slide — hours of outdoor fun.",
+      "descriptionAr": "مجموعة أرجوحة في الفناء الخلفي مع منزلقة — ساعات من المتعة في الهواء الطلق.",
+      "details": "Backyard swing set with slide. Adult assembly required. Anchor to ground before use. Ages 9+ years."
+    },
+    {
+      "id": "p009",
+      "name": "Puzzle Map",
+      "nameAr": "خريطة أحجية",
+      "price": 19,
+      "ageBracket": "6–8 Years",
+      "category": "Board Games & Puzzles",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "World map puzzle — learn geography while playing.",
+      "descriptionAr": "أحجية خريطة العالم — تعلم الجغرافيا أثناء اللعب.",
+      "details": "World map puzzle to learn geography. 48 large pieces for small hands. Store in the box when not in use. Ages 6–8 years."
+    },
+    {
+      "id": "p010",
+      "name": "Ride-On Car",
+      "nameAr": "سيارة ركوب",
+      "price": 89,
+      "ageBracket": "3–5 Years",
+      "category": "Outdoor & Ride-Ons",
+      "stock": "Low Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Battery-powered ride-on car for adventures around the driveway.",
+      "descriptionAr": "سيارة ركوب تعمل بالبطارية للمغامرات حول الممر.",
+      "details": "Battery-powered ride-on car. Charge battery fully before first use. Supervise at all times. Ages 3–5 years."
+    },
+    {
+      "id": "p011",
+      "name": "Baby Rattle Set",
+      "nameAr": "مجموعة محضرات أطفال",
+      "price": 12,
+      "ageBracket": "0–12 Months",
+      "category": "Baby & Toddler",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Colorful rattles for sensory development in newborns.",
+      "descriptionAr": "محضرات ملونة للتطور الحسي عند حديثي الولادة.",
+      "details": "Colorful rattles for sensory development. BPA-free and easy to grip. Sterilize before first use. Ages 0–12 months."
+    },
+    {
+      "id": "p012",
+      "name": "Art & Craft Kit",
+      "nameAr": "مجموعة فنون وحرف",
+      "price": 38,
+      "ageBracket": "9+ Years",
+      "category": "Educational & STEM",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Complete art set with paints, brushes, and canvas for young artists.",
+      "descriptionAr": "مجموعة فنية كاملة مع ألوان وفرش وقماش للفنانين الصغار.",
+      "details": "Complete art set with paints, brushes, and canvas. Protect work surfaces. Wash brushes after use. Ages 9+ years."
+    },
+    {
+      "id": "p013",
+      "name": "Musical Xylophone",
+      "nameAr": "خشابة موسيقية",
+      "price": 22,
+      "ageBracket": "1–3 Years",
+      "category": "Baby & Toddler",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Colorful xylophone for early music exploration.",
+      "descriptionAr": "خشابة ملونة لاستكشاف الموسيقى في مرحلة الطفولة المبكرة.",
+      "details": "Colorful xylophone for early music exploration. Tap gently with the included mallet. Ages 1–3 years."
+    },
+    {
+      "id": "p014",
+      "name": "Dino Action Figure",
+      "nameAr": "تمثال ديناصور",
+      "price": 15,
+      "ageBracket": "3–5 Years",
+      "category": "Cars & Action",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Roaring T-Rex action figure for prehistoric adventures.",
+      "descriptionAr": "تمثال ديناصور تيرانوصور Rex للمغامرات ما قبل التاريخ.",
+      "details": "Roaring T-Rex action figure for prehistoric adventures. Great for imaginative play. Ages 3–5 years."
+    },
+    {
+      "id": "p015",
+      "name": "Doctor Play Set",
+      "nameAr": "مجموعة طبيب لعب",
+      "price": 29,
+      "ageBracket": "3–5 Years",
+      "category": "Dolls & Pretend Play",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Pretend doctor kit with stethoscope, syringe, and bandages.",
+      "descriptionAr": "مجموعة طبيب تخيلية مع سماعة أذن وحقنة ولاصقات.",
+      "details": "Pretend doctor kit with stethoscope, syringe, and bandages. Wipe clean after play. Ages 3–5 years."
+    },
+    {
+      "id": "p016",
+      "name": "Math Learning Board",
+      "nameAr": "لوحة تعلم الرياضيات",
+      "price": 34,
+      "ageBracket": "6–8 Years",
+      "category": "Educational & STEM",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Wooden board for practicing addition, subtraction, and multiplication.",
+      "descriptionAr": "لوحة خشبية لممارسة الجمع والطرح والضرب.",
+      "details": "Wooden board for practicing addition, subtraction, and multiplication. Use with dry-erase marker. Ages 6–8 years."
+    },
+    {
+      "id": "p017",
+      "name": "Snakes and Ladders",
+      "nameAr": "ثعابين وسلالم",
+      "price": 18,
+      "ageBracket": "6–8 Years",
+      "category": "Board Games & Puzzles",
+      "stock": "Low Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Classic family board game for game night fun.",
+      "descriptionAr": "لعبة لوحية عائلية كلاسيكية لليالي المرح.",
+      "details": "Classic family board game for game night fun. For 2–4 players. Ages 6–8 years."
+    },
+    {
+      "id": "p018",
+      "name": "Balance Bike",
+      "nameAr": "دراجة توازن",
+      "price": 75,
+      "ageBracket": "3–5 Years",
+      "category": "Outdoor & Ride-Ons",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "No-pedal balance bike to learn coordination before riding.",
+      "descriptionAr": "دراجة توازن بدون دوالات لتعلم التنسيق قبل الركوب.",
+      "details": "No-pedal balance bike to learn coordination. Always wear a helmet. Adjust seat height as child grows. Ages 3–5 years."
+    },
+    {
+      "id": "p019",
+      "name": "Baby Teether Toy",
+      "nameAr": "لعبة تخسيس",
+      "price": 9,
+      "ageBracket": "0–12 Months",
+      "category": "Baby & Toddler",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Safe silicone teether for teething babies.",
+      "descriptionAr": "لعاب سيليكون آمن للأطفال في مرحلة التسنين.",
+      "details": "Safe silicone teether for teething babies. Sterilize before each use. Chill in fridge (not freezer) for soothing relief. Ages 0–12 months."
+    },
+    {
+      "id": "p020",
+      "name": "Remote Control Car",
+      "nameAr": "سيارة تحكم عن بعد",
+      "price": 55,
+      "ageBracket": "9+ Years",
+      "category": "Cars & Action",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Fast RC car with working lights and sounds.",
+      "descriptionAr": "سيارة RC سريعة مع أضواء وأصوات تعمل.",
+      "details": "Fast RC car with working lights and sounds. Requires batteries (not included). Outdoor use recommended. Ages 9+ years."
+    },
+    {
+      "id": "p021",
+      "name": "Kids Lunch Box",
+      "nameAr": "صندوق غداء أطفال",
+      "price": 14,
+      "ageBracket": "3–5 Years",
+      "category": "Kids Essentials",
+      "stock": "In Stock",
+      "images": [
+        "assets/placeholder-bear-card.png"
+      ],
+      "description": "Colorful insulated lunch box for school snacks.",
+      "descriptionAr": "صندوق غداء ملون معزول للوجبات المدرسية.",
+      "details": "Colorful insulated lunch box for school snacks. Wipe clean with a damp cloth. Not for microwave use. Ages 3–5 years."
+    }
+  ]
+}
