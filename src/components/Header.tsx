@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useState } from 'react'
+import { useTheme } from 'next-themes'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -46,23 +47,6 @@ const NAV_AR = [
 ]
 
 type NavLink = (typeof NAV_EN)[number]
-type Theme = 'dark' | 'light'
-
-const THEME_KEY = 'elonas-toys-theme'
-
-function subscribeToTheme(onChange: () => void) {
-  window.addEventListener('storage', onChange)
-  return () => window.removeEventListener('storage', onChange)
-}
-
-function getThemeSnapshot(): Theme {
-  if (typeof document === 'undefined') return 'dark'
-  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
-}
-
-function getServerThemeSnapshot(): Theme {
-  return 'dark'
-}
 
 export function Header({ user: initialUser }: { user: { name?: string | null; email?: string | null } | null }) {
   const router = useRouter()
@@ -70,8 +54,10 @@ export function Header({ user: initialUser }: { user: { name?: string | null; em
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
-  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot)
-  const dark = theme === 'dark'
+  const { resolvedTheme, setTheme } = useTheme()
+  // Both SSR and the first client render assume the dark default; next-themes
+  // re-renders with the stored theme once it resolves after hydration.
+  const dark = resolvedTheme !== 'light'
   const [lang, setLang] = useState<'en' | 'ar'>('en')
   const [authOpen, setAuthOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
@@ -85,33 +71,12 @@ export function Header({ user: initialUser }: { user: { name?: string | null; em
   }, [])
 
   useEffect(() => {
-    let stored: Theme = 'dark'
-    try {
-      const value = window.localStorage.getItem(THEME_KEY)
-      if (value === 'light' || value === 'dark') stored = value
-    } catch {
-      // keep the dark cosmic default
-    }
-    document.documentElement.setAttribute('data-theme', stored)
-    window.dispatchEvent(new Event('storage'))
-  }, [])
-
-  useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
 
   const nav: NavLink[] = lang === 'ar' ? NAV_AR : NAV_EN
 
-  const toggleTheme = () => {
-    const next: Theme = dark ? 'light' : 'dark'
-    document.documentElement.setAttribute('data-theme', next)
-    try {
-      window.localStorage.setItem(THEME_KEY, next)
-    } catch {
-      // ignore storage errors
-    }
-    window.dispatchEvent(new Event('storage'))
-  }
+  const toggleTheme = () => setTheme(dark ? 'light' : 'dark')
 
   const submitSearch = (event: React.FormEvent) => {
     event.preventDefault()

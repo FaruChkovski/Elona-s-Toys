@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { MotionProvider } from "@/components/ui/motion-provider";
 import { CartProvider } from "@/components/ui/cart-provider";
 import { WatchlistProvider } from "@/components/ui/watchlist-provider";
+import { ThemeProvider } from "@/components/ui/theme-provider";
 
 const fredoka = Fredoka({
   variable: "--font-fredoka",
@@ -44,19 +45,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="dark"
       suppressHydrationWarning
       className={`${fredoka.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <CartProvider>
-          <WatchlistProvider>
-            <MotionProvider>
-              <Header user={null} />
-              <main className="flex-1">{children}</main>
-            </MotionProvider>
-          </WatchlistProvider>
-        </CartProvider>
+        <ThemeProvider
+          attribute="data-theme"
+          storageKey="elonas-toys-theme"
+          defaultTheme="dark"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
+          <CartProvider>
+            <WatchlistProvider>
+              <MotionProvider>
+                <Header user={null} />
+                <main className="flex-1">{children}</main>
+              </MotionProvider>
+            </WatchlistProvider>
+          </CartProvider>
+        </ThemeProvider>
       </body>
     </html>
   )
