@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useTheme } from 'next-themes'
+import { useTheme } from '@/components/ui/theme-provider'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -55,7 +55,7 @@ export function Header({ user: initialUser }: { user: { name?: string | null; em
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
   const { resolvedTheme, setTheme } = useTheme()
-  // Both SSR and the first client render assume the dark default; next-themes
+  // Both SSR and the first client render assume the dark default; theme provider
   // re-renders with the stored theme once it resolves after hydration.
   const dark = resolvedTheme !== 'light'
   const [lang, setLang] = useState<'en' | 'ar'>('en')
