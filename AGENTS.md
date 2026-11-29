@@ -28,3 +28,10 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Skills (auto-load on Next.js frontend tasks)
+- `nextjs-animation-skill` — C:/Users/faruc/AppData/Local/hermes/skills/nextjs-animation-skill.md
+  Motion/react (Framer Motion v14) rules for Next.js animation setup. Package manager: `pnpm` only. `"use client";` at line 1 of any file importing from `motion/react`. Single Motion engine (`motion/react`), never `framer-motion`. GPU-only properties (`x`, `y`, `scale`, `rotate`, `opacity`). Safe viewport triggers (`viewport={{ once: true, amount: 0.2 }}`). Reduced motion via `<MotionConfig reducedMotion="user">` or Tailwind `motion-reduce:`. Reuse presets in `src/components/motion-presets/` (`BlurFade`, `StaggerContainer`, `SpringCard`) before writing custom boilerplate.
+- `animate-ui` — C:/Users/faruc/AppData/Local/hermes/skills/animate-ui/SKILL.md
+  Animate UI motion rules, tokens, recipes, and Radix/Base UI/React Aria import swaps. Run with `pnpm`.
+

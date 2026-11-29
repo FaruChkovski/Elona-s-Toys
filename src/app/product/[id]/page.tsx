@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { query } from '@/lib/db'
+import { prisma } from '@/lib/prisma'
 import { AddToCartButton } from '@/components/ui/add-to-cart-button'
 import { ProductGallery } from '@/components/ui/product-gallery'
 
@@ -31,10 +31,7 @@ export default async function ProductDetail({
   const { id } = await params
   let product: Product | null = null
   try {
-    const res = await query('SELECT * FROM "Product" WHERE id = $1', [
-      id,
-    ])
-    product = res.rows[0] ?? null
+    product = (await prisma.product.findUnique({ where: { id } })) as unknown as Product;
   } catch (e) {
     console.error('Failed to fetch product:', e)
   }
@@ -47,7 +44,7 @@ export default async function ProductDetail({
             Product not found
           </h1>
           <p className="text-[var(--color-text-muted)] mb-6">
-            The toy you're looking for doesn't exist.
+            The toy you&apos;re looking for doesn&apos;t exist.
           </p>
           <a
             href="/catalog"

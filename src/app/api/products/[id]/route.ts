@@ -1,63 +1,57 @@
-import { query } from '@/lib/db'
+import { NextResponse } from 'next/server'
+import { prisma } from '@/lib/prisma'
 
 export async function GET(
   _req: Request,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params
-  const res = await query('SELECT * FROM "Product" WHERE id = $1', [id])
-  if (res.rows.length === 0) {
-    return Response.json({ error: 'not found' }, { status: 404 })
+  const product = await prisma.product.findUnique({ where: { id } })
+  if (!product) {
+    return NextResponse.json({ error: 'not found' }, { status: 404 })
   }
-  return Response.json(res.rows[0])
+  return NextResponse.json(product)
 }
 
 export async function PUT(
   req: Request,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params
   const body = await req.json()
-
-  const fields: string[] = []
-  const values: any[] = []
-  let idx = 1
 
   const allowed = [
     'name', 'nameAr', 'price', 'ageBracket', 'category', 'stock',
     'images', 'description', 'descriptionAr', 'details', 'isSpecial',
   ]
 
+  const data: Record<string, unknown> = {}
   for (const key of allowed) {
     if (key in body) {
-      fields.push(`${key} = $${idx++}`)
-      const val = body[key]
-      values.push(typeof val === 'object' ? JSON.stringify(val) : val)
+      data[key] = body[key]
     }
   }
 
-  if (fields.length === 0) {
-    return Response.json({ error: 'No fields to update' }, { status: 400 })
+  if (Object.keys(data).length === 0) {
+    return NextResponse.json({ error: 'No fields to update' }, { status: 400 })
   }
 
-  values.push(id)
-  const sql = `UPDATE "Product" SET ${fields.join(', ')}, "updatedAt" = NOW() WHERE id = $${idx} RETURNING *`
+  const product = await prisma.product.update({
+    where: { id },
+    data,
+  })
 
-  const res = await query(sql, values)
-  if (res.rows.length === 0) {
-    return Response.json({ error: 'not found' }, { status: 404 })
-  }
-  return Response.json(res.rows[0])
+  return NextResponse.json(product)
 }
 
 export async function DELETE(
   _req: Request,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params
-  const res = await query('DELETE FROM "Product" WHERE id = $1 RETURNING id', [id])
-  if (res.rows.length === 0) {
-    return Response.json({ error: 'not found' }, { status: 404 })
+  const product = await prisma.product.delete({ where: { id } })
+  if (!product) {
+    return NextResponse.json({ error: 'not found' }, { status: 404 })
   }
-  return Response.json({ ok: true })
+  return NextResponse.json({ ok: true })
 }

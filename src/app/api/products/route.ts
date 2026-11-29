@@ -1,8 +1,11 @@
-import { query } from '@/lib/db'
+import { NextResponse } from 'next/server'
+import { prisma } from '@/lib/prisma'
 
 export async function GET() {
-  const res = await query('SELECT * FROM "Product" ORDER BY "createdAt" DESC')
-  return Response.json(res.rows)
+  const products = await prisma.product.findMany({
+    orderBy: { createdAt: 'desc' },
+  })
+  return NextResponse.json(products)
 }
 
 export async function POST(req: Request) {
@@ -23,28 +26,25 @@ export async function POST(req: Request) {
   } = body
 
   if (!id || !name || price == null || !ageBracket || !category || !description) {
-    return Response.json({ error: 'Missing required fields' }, { status: 400 })
+    return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
   }
 
-  const insertRes = await query(
-    `INSERT INTO "Product" (id, name, "nameAr", price, "ageBracket", category, stock, images, description, "descriptionAr", details, "isSpecial")
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
-     RETURNING *`,
-    [
+  const product = await prisma.product.create({
+    data: {
       id,
       name,
-      nameAr ?? null,
+      nameAr: nameAr ?? null,
       price,
       ageBracket,
       category,
-      stock ?? 'In Stock',
-      JSON.stringify(images ?? []),
+      stock: stock ?? 'In Stock',
+      images: images ?? [],
       description,
-      descriptionAr ?? null,
-      details ?? null,
-      isSpecial ?? false,
-    ]
-  )
+      descriptionAr: descriptionAr ?? null,
+      details: details ?? null,
+      isSpecial: isSpecial ?? false,
+    },
+  })
 
-  return Response.json(insertRes.rows[0], { status: 201 })
+  return NextResponse.json(product, { status: 201 })
 }

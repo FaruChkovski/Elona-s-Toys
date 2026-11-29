@@ -1,58 +1,54 @@
-import type { Metadata } from 'next'
-import Image from 'next/image'
-import Link from 'next/link'
-import { query } from '@/lib/db'
-import { AddToCartButton } from '@/components/ui/add-to-cart-button'
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { prisma } from '@/lib/prisma';
+import { AddToCartButton } from '@/components/ui/add-to-cart-button';
+import { StaggerContainer } from '@/components/motion-presets/StaggerContainer';
+import { SpringCard } from '@/components/motion-presets/SpringCard';
 
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Catalog',
   description: 'Browse all our toys — filter by age, category, or search by name.',
-}
+};
 
 interface Product {
-  id: string
-  name: string
-  nameAr?: string | null
-  price: number
-  ageBracket: string
-  category: string
-  stock: string
-  images: string[]
-  description: string
-  descriptionAr?: string | null
-  details?: string | null
-  isSpecial: boolean
+  id: string;
+  name: string;
+  nameAr?: string | null;
+  price: number;
+  ageBracket: string;
+  category: string;
+  stock: string;
+  images: string[];
+  description: string;
+  descriptionAr?: string | null;
+  details?: string | null;
+  isSpecial: boolean;
 }
 
 export default async function Catalog({ searchParams }: { searchParams: { category?: string; age?: string; search?: string } }) {
-  let conditions: string[] = []
-  let params: any[] = []
-  let paramIdx = 1
+  const where: Record<string, unknown> = {};
 
   if (searchParams.category) {
-    conditions.push(`category = $${paramIdx++}`)
-    params.push(searchParams.category)
+    where.category = searchParams.category;
   }
   if (searchParams.age) {
-    conditions.push(`"ageBracket" = $${paramIdx++}`)
-    params.push(searchParams.age)
+    where.ageBracket = searchParams.age;
   }
   if (searchParams.search) {
-    conditions.push(`name ILIKE $${paramIdx++}`)
-    params.push(`%${searchParams.search}%`)
+    where.name = { contains: searchParams.search, mode: 'insensitive' };
   }
 
-  const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : ''
-  const sql = `SELECT * FROM "Product" ${whereClause} ORDER BY "createdAt" DESC`
-
-  let products: Product[] = []
+  let products: Product[] = [];
   try {
-    const res = await query(sql, params)
-    products = res.rows
+    products = (await prisma.product.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+    })) as unknown as Product[];
   } catch (e) {
-    console.error('Failed to fetch products:', e)
+    console.error('Failed to fetch products:', e);
   }
 
   // Distinct age brackets and categories for filter chips
@@ -62,7 +58,7 @@ export default async function Catalog({ searchParams }: { searchParams: { catego
     '3–5 Years',
     '6–8 Years',
     '9+ Years',
-  ]
+  ];
   const allCategories = [
     'Baby & Toddler',
     'Dolls & Pretend Play',
@@ -71,7 +67,7 @@ export default async function Catalog({ searchParams }: { searchParams: { catego
     'Board Games & Puzzles',
     'Outdoor & Ride-Ons',
     'Kids Essentials',
-  ]
+  ];
 
   return (
     <section className="py-16 px-4">
@@ -140,10 +136,10 @@ export default async function Catalog({ searchParams }: { searchParams: { catego
         </div>
 
         {/* Product grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {products.length > 0 ? (
             products.map((p) => (
-              <div key={p.id} className="card p-4 flex flex-col hover:scale-[1.02] transition-transform duration-200 border-[var(--color-border)] hover:border-[var(--color-primary)]">
+              <SpringCard key={p.id} className="card p-4 flex flex-col border-[var(--color-border)] hover:border-[var(--color-primary)]">
                 <Link href={`/product/${p.id}`} className="block">
                   {Array.isArray(p.images) && p.images[0] ? (
                     <Image
@@ -171,7 +167,7 @@ export default async function Catalog({ searchParams }: { searchParams: { catego
                   </span>
                 </div>
                 <AddToCartButton id={p.id} name={p.name} price={p.price} image={Array.isArray(p.images) ? p.images[0] : null} className="mt-4 w-full" />
-              </div>
+              </SpringCard>
             ))
           ) : (
             <div className="col-span-full text-center py-20 text-[var(--color-text-muted)]">
@@ -180,8 +176,8 @@ export default async function Catalog({ searchParams }: { searchParams: { catego
               <p>Try adjusting your filters or search.</p>
             </div>
           )}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
-  )
+  );
 }

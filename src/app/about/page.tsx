@@ -24,7 +24,7 @@ export default function About() {
               Our Story
             </h2>
             <p className="text-[var(--color-text)] leading-relaxed">
-              Elona's Toys is your one-stop kids store, bringing quality toys
+              Elona&apos;s Toys is your one-stop kids store, bringing quality toys
               and essentials to families across Lebanon. From teddy bears to
               educational games, we handpick every item with care.
             </p>
@@ -50,7 +50,7 @@ export default function About() {
           <div className="card p-8 text-center">
             <span className="text-6xl mb-4 block">🧸</span>
             <h3 className="text-2xl font-heading text-[var(--color-primary)] mb-2">
-              Elona's Toys
+              Elona&apos;s Toys
             </h3>
             <p className="mb-4">
               Khaldeh, facing/beside Rammal Supermarket<br/>

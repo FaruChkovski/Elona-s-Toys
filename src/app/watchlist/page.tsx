@@ -1,19 +1,27 @@
-'use client'
+'use client';
 
-import { useState } from 'react'
+import { useState } from 'react';
+import { StaggerContainer } from '@/components/motion-presets/StaggerContainer';
+import { SpringCard } from '@/components/motion-presets/SpringCard';
+
+interface WatchlistItem {
+  id: string;
+  name: string;
+  price: number;
+}
 
 export default function Watchlist() {
-  const [items, setItems] = useState<{ id: string; name: string; price: number }[]>([])
+  const [items, setItems] = useState<WatchlistItem[]>([]);
 
   const toggleItem = (id: string, name: string, price: number) => {
     setItems((prev) => {
-      const exists = prev.find((i) => i.id === id)
+      const exists = prev.find((i) => i.id === id);
       if (exists) {
-        return prev.filter((i) => i.id !== id)
+        return prev.filter((i) => i.id !== id);
       }
-      return [...prev, { id, name, price }]
-    })
-  }
+      return [...prev, { id, name, price }];
+    });
+  };
 
   return (
     <section className="py-16 px-4">
@@ -23,7 +31,7 @@ export default function Watchlist() {
             Your Watchlist
           </h1>
           <p className="text-[var(--color-text-muted)]">
-            Save toys you love and get notified when they're on offer.
+            Save toys you love and get notified when they&apos;re on offer.
           </p>
         </div>
 
@@ -49,9 +57,14 @@ export default function Watchlist() {
               <span className="font-semibold text-[var(--color-text)]">{items.length}</span>
               <span className="text-[var(--color-text-muted)]">saved toys</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {items.map((item) => (
-                <div key={item.id} className="card p-4 flex flex-col">
+                <SpringCard
+                  key={item.id}
+                  className="card p-4 flex flex-col cursor-pointer"
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => toggleItem(item.id, item.name, item.price)}
+                >
                   <div className="w-full h-40 rounded-lg bg-[var(--color-border)] mb-4 flex items-center justify-center text-4xl">
                     🧸
                   </div>
@@ -61,9 +74,9 @@ export default function Watchlist() {
                   <p className="font-bold text-[var(--color-text)] mt-auto">
                     $ {item.price}
                   </p>
-                </div>
+                </SpringCard>
               ))}
-            </div>
+            </StaggerContainer>
             <button
               onClick={() => setItems([])}
               className="mt-8 px-6 py-3 border border-[var(--color-border)] rounded-lg text-[var(--color-text)] hover:bg-[var(--color-surface)] transition-colors"
@@ -74,5 +87,5 @@ export default function Watchlist() {
         )}
       </div>
     </section>
-  )
+  );
 }
