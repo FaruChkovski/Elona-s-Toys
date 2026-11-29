@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { imagePath } from "@/lib/utils"
 import { useCart } from "@/components/ui/cart-provider";
 import { X, Mail } from "lucide-react";
 
@@ -94,7 +95,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                       >
                         {item.image ? (
                           <Image
-                            src={item.image}
+                            src={imagePath(item.image)}
                             alt=""
                             width={48}
                             height={48}

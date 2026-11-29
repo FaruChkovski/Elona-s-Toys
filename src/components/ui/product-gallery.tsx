@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import Image from 'next/image';
 import { useCallback, useState } from 'react';
+import { imagePath } from '@/lib/utils'
 
 /**
  * Clickable gallery: main image + thumbnails + an accessible lightbox overlay.
@@ -16,7 +17,7 @@ export interface ProductGalleryProps {
 
 export function ProductGallery({ images, name, altPrefix = '' }: ProductGalleryProps) {
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
-  const validImages = Array.isArray(images) ? images.filter(Boolean) : [];
+  const validImages = Array.isArray(images) ? images.filter(Boolean).map(imagePath) : [];
 
   const openLightbox = useCallback((src: string) => setLightboxSrc(src), []);
   const closeLightbox = useCallback(() => setLightboxSrc(null), []);
@@ -29,7 +30,7 @@ export function ProductGallery({ images, name, altPrefix = '' }: ProductGalleryP
       <div>
         {firstImage ? (
           <Image
-            src={firstImage}
+            src={imagePath(firstImage)}
             alt={`${altPrefix}${name}`}
             width={1200}
             height={1200}

@@ -6,6 +6,7 @@ import { Heart, Sparkles, Trash2 } from 'lucide-react'
 import { SpringCard } from '@/components/motion-presets/SpringCard'
 import { StaggerContainer } from '@/components/motion-presets/StaggerContainer'
 import { AddToCartButton } from '@/components/ui/add-to-cart-button'
+import { imagePath } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -69,7 +70,7 @@ export function WatchlistView({ className = 'px-4 py-20' }: { className?: string
                     <div className="relative m-3 mb-0 h-40 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-page)]">
                       {item.image ? (
                         <Image
-                          src={item.image}
+                          src={imagePath(item.image)}
                           alt={item.name}
                           fill
                           className="object-cover"

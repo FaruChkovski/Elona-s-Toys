@@ -24,7 +24,7 @@ import {
 } from '@/components/ui/dialog'
 import { AddToCartButton } from '@/components/ui/add-to-cart-button'
 import { useWatchlist } from '@/components/ui/watchlist-provider'
-import { cn } from '@/lib/utils'
+import { cn, imagePath } from '@/lib/utils'
 
 export interface ProductCardProduct {
   id: string
@@ -72,7 +72,7 @@ export function ProductCard({ product, discount = 29, variant = 'home' }: Produc
   const [detailsOpen, setDetailsOpen] = useState(false)
   const { isSaved, toggle } = useWatchlist()
   const saved = isSaved(product.id)
-  const image = Array.isArray(product.images) && product.images[0] ? product.images[0] : null
+  const image = Array.isArray(product.images) && product.images[0] ? imagePath(product.images[0]) : null
   const inStock = product.stock === 'In Stock'
   const styles = STYLES[variant]
 
@@ -167,7 +167,7 @@ export function ProductCard({ product, discount = 29, variant = 'home' }: Produc
             <div className="relative mb-2 h-48 w-full overflow-hidden rounded-xl bg-[var(--bg-page)] p-3">
               {image ? (
                 <Image
-                  src={image}
+                  src={imagePath(image)}
                   alt={product.name}
                   width={600}
                   height={600}

@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/select'
 import { useWatchlist } from '@/components/ui/watchlist-provider'
 import { cn } from '@/lib/utils'
+import { imagePath } from '@/lib/utils'
 
 interface CatalogViewProps {
   products: ProductCardProduct[]
@@ -300,7 +301,7 @@ export function CatalogView({
       ) : (
         <div className="space-y-4">
           {visibleProducts.map((product, index) => {
-            const image = Array.isArray(product.images) && product.images[0] ? product.images[0] : null
+            const image = Array.isArray(product.images) && product.images[0] ? imagePath(product.images[0]) : null
             const saved = isSaved(product.id)
             return (
               <Card
