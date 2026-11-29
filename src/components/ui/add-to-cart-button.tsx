@@ -1,9 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Check, ShoppingCart } from 'lucide-react'
 import { useCart } from '@/components/ui/cart-provider'
-import { Button } from '@/components/ui/button'
+import { Button, type ButtonProps } from '@/components/ui/button'
 
 interface AddToCartButtonProps {
   id: string
@@ -11,6 +11,8 @@ interface AddToCartButtonProps {
   price: number
   image?: string | null
   className?: string
+  variant?: ButtonProps['variant']
+  size?: ButtonProps['size']
 }
 
 export function AddToCartButton({
@@ -19,6 +21,8 @@ export function AddToCartButton({
   price,
   image,
   className,
+  variant = 'default',
+  size = 'sm',
 }: AddToCartButtonProps) {
   const { addItem } = useCart()
   const [added, setAdded] = useState(false)
@@ -32,20 +36,22 @@ export function AddToCartButton({
   return (
     <Button
       onClick={handleAdd}
-      variant="default"
-      size="sm"
+      variant={added ? 'success' : variant}
+      size={size}
       className={className}
       disabled={added}
+      aria-label={`Add ${name} to cart`}
     >
       {added ? (
         <>
-          Added <span role="status" aria-live="polite">
+          <Check className="h-4 w-4" aria-hidden="true" /> Added to cart
+          <span className="sr-only" role="status" aria-live="polite">
             {name} added to cart
           </span>
         </>
       ) : (
         <>
-          <Plus className="w-4 h-4 mr-2" /> Add to Cart
+          <ShoppingCart className="h-4 w-4" aria-hidden="true" /> Add to Cart
         </>
       )}
     </Button>

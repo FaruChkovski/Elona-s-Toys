@@ -1,33 +1,24 @@
-'use client';
+'use client'
 
-import { useState } from 'react';
-import { StaggerContainer } from '@/components/motion-presets/StaggerContainer';
-import { SpringCard } from '@/components/motion-presets/SpringCard';
-
-interface WatchlistItem {
-  id: string;
-  name: string;
-  price: number;
-}
+import Image from 'next/image'
+import Link from 'next/link'
+import { Heart, Sparkles, Trash2 } from 'lucide-react'
+import { StaggerContainer } from '@/components/motion-presets/StaggerContainer'
+import { SpringCard } from '@/components/motion-presets/SpringCard'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Card } from '@/components/ui/card'
+import { AddToCartButton } from '@/components/ui/add-to-cart-button'
+import { useWatchlist } from '@/components/ui/watchlist-provider'
 
 export default function Watchlist() {
-  const [items, setItems] = useState<WatchlistItem[]>([]);
-
-  const toggleItem = (id: string, name: string, price: number) => {
-    setItems((prev) => {
-      const exists = prev.find((i) => i.id === id);
-      if (exists) {
-        return prev.filter((i) => i.id !== id);
-      }
-      return [...prev, { id, name, price }];
-    });
-  };
+  const { items, remove, clear } = useWatchlist()
 
   return (
-    <section className="py-16 px-4">
-      <div className="max-w-5xl mx-auto">
+    <section className="px-4 py-16">
+      <div className="mx-auto max-w-6xl">
         <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-fredoka font-bold text-[var(--purple-primary)] mb-2">
+          <h1 className="mb-2 font-fredoka text-3xl font-bold text-[var(--purple-soft)] md:text-4xl">
             Your Watchlist
           </h1>
           <p className="text-[var(--ink-muted)]">
@@ -36,56 +27,78 @@ export default function Watchlist() {
         </div>
 
         {items.length === 0 ? (
-          <div className="text-center py-20">
-            <span className="text-6xl mb-6 block">💖</span>
-            <h2 className="text-2xl font-fredoka font-bold text-[var(--purple-primary)] mb-2">
+          <div className="mx-auto flex max-w-sm flex-col items-center rounded-3xl border border-[var(--border)] bg-[var(--surface)]/70 p-8 py-16 text-center backdrop-blur-sm">
+            <div className="relative mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-[var(--bg-tint)]/70 ring-1 ring-[var(--purple-primary)]/25">
+              <Heart
+                className="h-12 w-12 fill-[var(--berry-accent)] text-[var(--berry-accent)] drop-shadow-[0_0_18px_var(--glow-berry)]"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+              <Sparkles className="absolute -left-1 -top-1 h-6 w-6 text-[var(--gold)]" aria-hidden="true" />
+            </div>
+            <h2 className="mb-2 font-fredoka text-2xl font-bold text-[var(--purple-soft)]">
               Your watchlist is empty
             </h2>
-            <p className="text-[var(--ink-muted)] mb-8">
+            <p className="mb-8 text-sm text-[var(--ink-muted)]">
               Browse the catalog and tap the heart to save toys.
             </p>
-            <a
-              href="/catalog"
-              className="px-8 py-4 bg-[var(--purple-primary)] text-white rounded-full font-semibold hover:opacity-90 transition-colors"
-            >
-              Browse Catalog
-            </a>
+            <Button asChild variant="default" size="lg">
+              <Link href="/catalog">Browse Catalog</Link>
+            </Button>
           </div>
         ) : (
           <>
-            <div className="mb-6 flex items-center gap-2">
-              <span className="font-semibold text-[var(--ink)]">{items.length}</span>
-              <span className="text-[var(--ink-muted)]">saved toys</span>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-[var(--ink-muted)]">
+                <span className="font-semibold text-[var(--ink)]">{items.length}</span> saved {items.length === 1 ? 'toy' : 'toys'}
+              </p>
+              <Button variant="ghost" size="sm" onClick={clear}>
+                Clear All
+              </Button>
             </div>
-            <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <StaggerContainer className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {items.map((item) => (
-                <SpringCard
-                  key={item.id}
-                  className="card p-4 flex flex-col cursor-pointer"
-                  whileTap={{ scale: 0.96 }}
-                  onClick={() => toggleItem(item.id, item.name, item.price)}
-                >
-                  <div className="w-full h-40 rounded-lg bg-[var(--border)] mb-4 flex items-center justify-center text-4xl">
-                    🧸
-                  </div>
-                  <h3 className="text-lg font-fredoka font-bold text-[var(--purple-primary)] mb-1 line-clamp-1">
-                    {item.name}
-                  </h3>
-                  <p className="font-bold text-[var(--ink)] mt-auto">
-                    $ {item.price}
-                  </p>
+                <SpringCard key={item.id} whileTap={{ scale: 0.98 }} className="h-full">
+                  <Card className="flex h-full flex-col overflow-hidden border-[var(--border)] bg-[var(--surface-card)] transition-all hover:border-[var(--purple-primary)]/60 hover:shadow-[0_0_28px_var(--glow-purple)] motion-reduce:transition-none">
+                    <div className="relative m-3 mb-0 h-40 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-page)]">
+                      {item.image ? (
+                        <Image src={item.image} alt={item.name} fill className="object-cover" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
+                      ) : (
+                        <div className="flex h-full items-center justify-center text-5xl" aria-hidden="true">🧸</div>
+                      )}
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => remove(item.id)}
+                        aria-label={`Remove ${item.name} from watchlist`}
+                        className="absolute right-2 top-2 h-8 w-8 rounded-full border border-[var(--border)] bg-[var(--header-bg)] backdrop-blur-md"
+                      >
+                        <Trash2 className="h-4 w-4 text-[var(--berry-accent)]" />
+                      </Button>
+                    </div>
+                    <div className="flex flex-1 flex-col p-4">
+                      <h3 className="mb-1 line-clamp-1 font-fredoka text-lg font-bold text-[var(--ink)]">{item.name}</h3>
+                      {item.ageBracket && (
+                        <Badge variant="secondary" className="mb-3 w-fit">{item.ageBracket}</Badge>
+                      )}
+                      <p className="mt-auto mb-3 font-fredoka text-xl font-bold text-[var(--gold)]">$ {item.price}</p>
+                      <AddToCartButton
+                        id={item.id}
+                        name={item.name}
+                        price={item.price}
+                        image={item.image}
+                        variant="gold"
+                        size="full"
+                      />
+                    </div>
+                  </Card>
                 </SpringCard>
               ))}
             </StaggerContainer>
-            <button
-              onClick={() => setItems([])}
-              className="mt-8 px-6 py-3 border border-[var(--border)] rounded-lg text-[var(--ink)] hover:bg-[var(--surface)] transition-colors"
-            >
-              Clear All
-            </button>
           </>
         )}
       </div>
     </section>
-  );
+  )
 }

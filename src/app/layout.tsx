@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { MotionProvider } from "@/components/ui/motion-provider";
 import { CartProvider } from "@/components/ui/cart-provider";
+import { WatchlistProvider } from "@/components/ui/watchlist-provider";
 
 const fredoka = Fredoka({
   variable: "--font-fredoka",
@@ -41,16 +42,22 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <CartProvider>
-      <html
-        lang="en"
-        className={`${fredoka.variable} ${plusJakartaSans.variable} h-full antialiased`}
-      >
-        <body className="min-h-full flex flex-col">
-          <Header user={null} />
-          <MotionProvider>{children}</MotionProvider>
-        </body>
-      </html>
-    </CartProvider>
-  );
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${fredoka.variable} ${plusJakartaSans.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col">
+        <CartProvider>
+          <WatchlistProvider>
+            <MotionProvider>
+              <Header user={null} />
+              <main className="flex-1">{children}</main>
+            </MotionProvider>
+          </WatchlistProvider>
+        </CartProvider>
+      </body>
+    </html>
+  )
 }

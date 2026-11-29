@@ -1,28 +1,120 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --bg-page: #FFFFFF;
-  --bg-subtle: #FAF8FC;
-  --bg-tint: #F4EFFB;
-  --surface: #FFFFFF;
-  --border: #E5DCF6;
-  --ink: #1C1924;
-  --ink-muted: #5A5568;
-  --purple-primary: #6D3FD9;
-  --purple-dark: #562BB8;
-  --purple-soft: #8B5CF6;
-  --berry-accent: #C0488A;
-  --sale-red: #D93B4E;
+  /* Dark cosmic palette — the default theme */
+  --bg-page: #12071f;
+  --bg-subtle: #180929;
+  --bg-tint: #24103d;
+  --surface: #1e0d33;
+  --surface-elevated: #24103d;
+  --header-bg: rgb(22 7 38 / 0.85);
+  --hero-overlay: rgb(18 7 31 / 0.8);
+  --border: #7c3aed40;
+  --ink: #f3e8ff;
+  --ink-muted: #a78bfa;
+  --purple-primary: #a855f7;
+  --purple-dark: #7c3aed;
+  --purple-soft: #c084fc;
+  --berry-accent: #ec4899;
+  --sale-red: #f472b6;
+  --gold: #facc15;
+  --gold-dark: #eab308;
+  --success: #10b981;
+  --success-dark: #22c55e;
   --radius: 20px;
   --radius-sm: 8px;
+
+  /* shadcn / Tailwind semantic tokens (mapped to the palette above) */
+  --background: var(--bg-page);
+  --foreground: var(--ink);
+  --card: var(--surface-elevated);
+  --card-foreground: var(--ink);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--ink);
+  --primary: var(--purple-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--bg-tint);
+  --secondary-foreground: var(--ink);
+  --muted: var(--bg-tint);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--berry-accent);
+  --accent-foreground: #ffffff;
+  --destructive: var(--sale-red);
+  --input: var(--bg-tint);
+  --ring: var(--purple-soft);
+
+  /* Theme-aware surfaces, badges and glows shared by every component */
+  --surface-card: #1e0d33;
+  --surface-chip: #1a0b2e;
+  --surface-chip-hover: #24103d;
+  --badge-sale: var(--berry-accent);
+  --badge-age: var(--purple-dark);
+  --glow-purple: rgb(168 85 247 / 0.35);
+  --glow-berry: rgb(236 72 153 / 0.55);
+  --shadow-purple: 0 10px 15px -3px rgb(168 85 247 / 0.2), 0 4px 6px -4px rgb(168 85 247 / 0.2);
+  --shadow-berry: 0 10px 15px -3px rgb(236 72 153 / 0.2), 0 4px 6px -4px rgb(236 72 153 / 0.2);
+}
+
+/* Light mode — pastel lavender canvas built on the brand palette. */
+html[data-theme="light"] {
+  --bg-page: #f8f5ff;
+  --bg-subtle: #f2ecfd;
+  --bg-tint: #ece2fb;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --header-bg: rgb(255 255 255 / 0.88);
+  --hero-overlay: rgb(248 245 255 / 0.72);
+  --border: #ded2f4;
+
+  /* Ink is tinted towards violet so text never reads as flat grey */
+  --ink: #241b38;
+  --ink-muted: #6b6080;
+
+  /* Brand palette — the single source of truth for this theme */
+  --purple-primary: #6d3fd9;
+  --purple-dark: #562bb8;
+  --purple-soft: #8b5cf6;
+  --berry-accent: #c0488a;
+  --sale-red: #d93b4e;
+
+  --gold: #c98a08;
+  --gold-dark: #a97406;
+  --success: #0e9f6e;
+  --success-dark: #0b7d57;
+
+  --surface-card: #ffffff;
+  --surface-chip: #f4effb;
+  --surface-chip-hover: #eadffa;
+  --badge-sale: var(--sale-red);
+  --badge-age: var(--purple-primary);
+  --glow-purple: rgb(109 63 217 / 0.20);
+  --glow-berry: rgb(192 72 138 / 0.30);
+  --shadow-purple: 0 12px 28px -12px rgb(109 63 217 / 0.35);
+  --shadow-berry: 0 12px 28px -12px rgb(192 72 138 / 0.30);
 }
 
 @theme inline {
-  --color-background: var(--bg-page);
-  --color-foreground: var(--ink);
-  --color-primary: var(--purple-primary);
-  --color-accent: var(--berry-accent);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
   --color-border: var(--border);
   --color-text: var(--ink);
   --color-text-muted: var(--ink-muted);
@@ -48,75 +140,98 @@ h4,
   color: var(--ink);
 }
 
-/* ============================================================
-   Animated background layer — Elona's Toys (purple theme)
-   Soft, slow-moving gradient blobs painted behind all content.
-   Compositor-friendly: fixed layer, only repaint-level properties
-   animated → no layout thrashing.
-   ============================================================ */
-:root {
-  --bg-angle: 0deg;
-}
-
-@property --bg-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-/* position: relative makes body the containing block; the
-   pseudo-layer is fixed to the viewport and stays behind content. */
-body {
-  position: relative;
-}
-
-/* Full-bleed layer behind Header + children (z-index: -1).
-   Blurred radial blobs drift across a slowly rotating gradient:
-   playful for kids, cheap to composite, never touches layout. */
+/* Soft cosmic glow behind the whole canvas */
 body::before {
   content: "";
   position: fixed;
-  inset: -12% -12% -12% -12%;
-  z-index: -1;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
   background-color: var(--bg-page);
-  background-image:
-    radial-gradient(circle at var(--bg-x, 25%) var(--bg-y, 30%),
-      color-mix(in srgb, var(--purple-primary) 65%, transparent),
-      transparent 50%),
-    radial-gradient(circle at var(--bg-x2, 75%) var(--bg-y2, 70%),
-      color-mix(in srgb, var(--purple-soft) 55%, transparent),
-      transparent 50%),
-    linear-gradient(var(--bg-angle), var(--surface), var(--purple-primary));
-  background-size: 300% 300%;
-  animation:
-    bg-drift 20s ease-in-out infinite alternate,
-    bg-spin 14s linear infinite;
-  will-change: background-position, transform;
-  filter: blur(52px);
-  transform: scale(1.2);
-}
-
-@keyframes bg-drift {
-  0% { background-position: 0% 0%; }
-  100% { background-position: 100% 100%; }
-}
-
-@keyframes bg-spin {
-  from { --bg-angle: 0deg; }
-  to { --bg-angle: 360deg; }
-}
-
-/* Reduced motion: static soft backdrop, no animation whatsoever. */
-@media (prefers-reduced-motion: reduce) {
-  body::before {
-    animation: none;
-    filter: blur(40px);
-    transform: scale(1);
-    background-image: linear-gradient(
-      135deg,
-      var(--bg-tint),
-      color-mix(in srgb, var(--purple-primary) 35%, var(--bg-tint))
+  background-image: radial-gradient(
+      circle at 15% 25%,
+      color-mix(in srgb, var(--purple-primary) 40%, transparent),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 75%,
+      color-mix(in srgb, var(--berry-accent) 30%, transparent),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--purple-soft) 20%, transparent),
+      transparent 60%
     );
-    background-size: auto;
+  background-size: 100% 100%;
+}
+
+/* Subtle tiled starfield — the little white speckles in the cosmic theme */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: radial-gradient(
+      1px 1px at 20px 30px,
+      rgb(255 255 255 / 0.9) 50%,
+      transparent 50%
+    ),
+    radial-gradient(
+      1px 1px at 130px 90px,
+      rgb(192 132 252 / 0.85) 50%,
+      transparent 50%
+    ),
+    radial-gradient(
+      1.5px 1.5px at 75px 170px,
+      rgb(255 255 255 / 0.8) 50%,
+      transparent 50%
+    ),
+    radial-gradient(
+      1px 1px at 200px 210px,
+      rgb(236 72 153 / 0.8) 50%,
+      transparent 50%
+    );
+  background-size: 260px 260px;
+  animation: twinkle 9s ease-in-out infinite alternate;
+}
+
+html[data-theme="light"] body::after {
+  opacity: 0.18;
+}
+
+/* A gentler pastel wash in light mode — same palette, softer mix. */
+html[data-theme="light"] body::before {
+  background-image: radial-gradient(
+      circle at 15% 25%,
+      color-mix(in srgb, var(--purple-soft) 22%, transparent),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 75%,
+      color-mix(in srgb, var(--berry-accent) 14%, transparent),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--purple-primary) 10%, transparent),
+      transparent 60%
+    );
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.28;
+  }
+  to {
+    opacity: 0.62;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
   }
 }

@@ -1,9 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { signInWithGoogle, signInWithEmail, signUpWithEmail } from "@/lib/auth";
 import { lockScroll, trapFocus } from "@/components/ui/overlay-utils";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export function AuthModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [mode, setMode] = useState<"signin" | "signup">("signin");
@@ -19,7 +19,7 @@ export function AuthModal({ open, onClose }: { open: boolean; onClose: () => voi
   useEffect(() => {
     if (!open) return;
     const unlock = lockScroll();
-    const restore = trapFocus(modalRef.current!, onClose);
+    const restore = trapFocus(modalRef.current, onClose);
     document.addEventListener("keydown", handleKeyDown);
     return () => { unlock(); restore(); document.removeEventListener("keydown", handleKeyDown); };
   }, [open, handleKeyDown, onClose]);
@@ -57,102 +57,90 @@ export function AuthModal({ open, onClose }: { open: boolean; onClose: () => voi
   };
 
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          ref={modalRef}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="auth-modal-title"
-          className="fixed inset-0 z-[50] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
-          onClick={onClose}
-          onKeyDown={(e) => handleKeyDown(e.nativeEvent)}
-        >
-          <motion.div
-            initial={{ scale: 0.95, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.95, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 400, damping: 25 }}
-            id="auth-modal-title"
-            className="max-w-md w-full max-h-[90dvh] overflow-y-auto bg-[var(--surface)] rounded-2xl p-6 border border-[var(--border)] shadow-2xl"
-            onClick={(e) => e.stopPropagation()}>
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-fredoka font-bold text-[var(--ink)]">
-                {mode === "signin" ? "Sign In" : "Create Account"}
-              </h2>
-              <button onClick={onClose} className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
-                ×
-              </button>
-            </div>
-
-            <button
-              onClick={handleGoogle}
-              disabled={loading}
-              className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-[var(--border)] rounded-lg bg-[var(--bg-subtle)] text-[var(--ink)] hover:bg-[var(--bg-tint)] transition-colors disabled:opacity-60"
-            >
-              🔑 Continue with Google
-            </button>
-
-            <hr className="my-6 border-[var(--border)]" />
-
-            <div className="space-y-3">
-              <input
-                type="email"
-                placeholder="Email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                disabled={loading}
-                className="w-full px-4 py-3 rounded-lg border border-[var(--border)] bg-transparent text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--purple-primary)]"
-              />
-              <input
-                type="password"
-                placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                disabled={loading}
-                className="w-full px-4 py-3 rounded-lg border border-[var(--border)] bg-transparent text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--purple-primary)]"
-              />
-              {mode === "signup" && (
-                <input
-                  type="text"
-                  placeholder="Full Name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  disabled={loading}
-                  className="w-full px-4 py-3 rounded-lg border border-[var(--border)] bg-transparent text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--purple-primary)]"
-                />
-              )}
-              <button
-                onClick={() => handleEmail(mode === "signup")}
-                disabled={loading}
-                className="w-full px-4 py-3 rounded-full bg-[var(--purple-primary)] text-white font-semibold hover:bg-[var(--purple-dark)] disabled:opacity-60 transition-colors"
-              >
-                {loading ? "Signing in..." : mode === "signin" ? "Sign In" : "Create Account"}
-              </button>
-            </div>
-
-            {error && (
-              <p className="mt-3 text-sm text-[var(--sale-red)] text-center">{error}</p>
-            )}
-
-            <p className="mt-6 text-sm text-[var(--ink-muted)] text-center">
+    <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent
+        ref={modalRef}
+        className="max-w-md w-full max-h-[90dvh] overflow-y-auto rounded-2xl p-6 shadow-2xl border border-[var(--border)] bg-[var(--surface)]"
+        showCloseButton
+      >
+        <DialogHeader className="flex justify-between items-center mb-6">
+          <div>
+            <DialogTitle className="text-xl font-fredoka font-bold text-[var(--ink)] leading-none">
+              {mode === "signin" ? "Sign In" : "Create Account"}
+            </DialogTitle>
+            <DialogDescription className="mt-1 text-sm text-[var(--ink-muted)]">
               {mode === "signin"
-                ? "Don't have an account?"
-                : "Already have an account?"}
-              <button
-                onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-                className="ml-1 text-[var(--purple-primary)] font-semibold hover:underline"
-              >
-                {mode === "signin" ? "Create account" : "Sign in"}
-              </button>
-            </p>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+                ? "Welcome back. Sign in to your account."
+                : "Create your account to start shopping."}
+            </DialogDescription>
+          </div>
+          <button onClick={onClose} className="text-[var(--ink-muted)] hover:text-[var(--ink)] p-1 rounded-md hover:bg-[var(--bg-tint)]">
+            ×
+          </button>
+        </DialogHeader>
+
+        <button
+          onClick={handleGoogle}
+          disabled={loading}
+          className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-[var(--border)] rounded-lg bg-[var(--bg-subtle)] text-[var(--ink)] hover:bg-[var(--bg-tint)] transition-colors disabled:opacity-60"
+        >
+          🔑 Continue with Google
+        </button>
+
+        <hr className="my-6 border-[var(--border)]" />
+
+        <div className="space-y-3">
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            disabled={loading}
+            className="w-full px-4 py-3 rounded-lg border border-[var(--border)] bg-transparent text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--purple-primary)]"
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            disabled={loading}
+            className="w-full px-4 py-3 rounded-lg border border-[var(--border)] bg-transparent text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--purple-primary)]"
+          />
+          {mode === "signup" && (
+            <input
+              type="text"
+              placeholder="Full Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              disabled={loading}
+              className="w-full px-4 py-3 rounded-lg border border-[var(--border)] bg-transparent text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--purple-primary)]"
+            />
+          )}
+          <button
+            onClick={() => handleEmail(mode === "signup")}
+            disabled={loading}
+            className="w-full px-4 py-3 rounded-full bg-[var(--purple-primary)] text-white font-semibold hover:bg-[var(--purple-dark)] disabled:opacity-60 transition-colors"
+          >
+            {loading ? "Signing in..." : mode === "signin" ? "Sign In" : "Create Account"}
+          </button>
+        </div>
+
+        {error && (
+          <p className="mt-3 text-sm text-[var(--sale-red)] text-center">{error}</p>
+        )}
+
+        <p className="mt-6 text-sm text-[var(--ink-muted)] text-center">
+          {mode === "signin"
+            ? "Don't have an account?"
+            : "Already have an account?"}
+          <button
+            onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
+            className="ml-1 text-[var(--purple-primary)] font-semibold hover:underline"
+          >
+            {mode === "signin" ? "Create account" : "Sign in"}
+          </button>
+        </p>
+      </DialogContent>
+    </Dialog>
   );
 }

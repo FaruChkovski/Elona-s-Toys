@@ -15,7 +15,10 @@ export function lockScroll() {
  * routes Escape to `onEscape`, and cycles Tab within the container.
  * Returns a restore function (removes listener, returns focus to previous element).
  */
-export function trapFocus(container: HTMLElement, onEscape?: () => void) {
+export function trapFocus(container: HTMLElement | null, onEscape?: () => void) {
+  if (!container) {
+    return () => {}
+  }
   const prevActive = document.activeElement as HTMLElement | null
   const first = container.querySelector<HTMLElement>(FOCUSABLE)
   first?.focus()

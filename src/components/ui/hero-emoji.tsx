@@ -6,7 +6,7 @@ export function HeroEmoji() {
   return (
     <motion.span
       className="text-6xl md:text-8xl"
-      animate={{ y: [0, -20, 0] }}
+      animate={{ y: [0, -20] }}
       transition={{
         type: "spring",
         stiffness: 300,
