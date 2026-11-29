@@ -26,24 +26,30 @@ export default function About() {
     <section className="px-4 py-16">
       <BlurFade className="max-w-4xl mx-auto">
         {/* Hero intro */}
-        <div className="text-center mb-16">
-          <div className="flex justify-center mb-6">
-            <Image src="/images/placeholder-bear.png" alt="Elona's Toys bear" width={300} height={250} className="drop-shadow-lg" />
+        <div className="flex flex-col lg:flex-row items-center gap-12 mb-16 text-center lg:text-left">
+          <div className="lg:shrink-0">
+            <Image
+              src="/images/placeholder-bear.png"
+              alt="Elona's Toys bear"
+              width={300}
+              height={250}
+              className="rotate-[30deg] drop-shadow-lg"
+            />
           </div>
-          <h1 className="font-heading text-4xl md:text-5xl font-bold text-[var(--ink)] mb-4 tracking-tight">
-            About Us
-          </h1>
-          <p className="text-lg text-[var(--ink-muted)] leading-relaxed max-w-2xl mx-auto">
-            Elona&apos;s Toys is your one-stop kids store in Khaldeh, Lebanon — right beside Rammal
-            Supermarket. We believe every child deserves toys that spark joy, imagination, and
-            learning.
-          </p>
-          <p className="text-lg text-[var(--ink-muted)] leading-relaxed max-w-2xl mx-auto mt-4">
-            From cuddly teddy bears to educational STEM kits, we handpick quality toys for ages
-            0–12 Months through 9+ Years. We deliver across Lebanon and accept Whish Money or Pay
-            Upon Delivery.
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
+          <div className="flex-1">
+            <h1 className="font-heading text-4xl md:text-5xl font-bold text-[var(--ink)] mb-4 tracking-tight">
+              About Us
+            </h1>
+            <p className="text-lg text-[var(--ink-muted)] leading-relaxed">
+              Elona&apos;s Toys is your one-stop kids store in Khaldeh, Lebanon — right beside Rammal
+              Supermarket. We believe every child deserves toys that spark joy, imagination, and
+              learning.
+            </p>
+            <p className="text-lg text-[var(--ink-muted)] leading-relaxed mt-4">
+              From cuddly teddy bears to educational STEM kits, we handpick quality toys for ages
+              0–12 Months through 9+ Years. We deliver across Lebanon and accept Whish Money or Pay
+              Upon Delivery.
+            </p>
           </div>
         </div>
 
