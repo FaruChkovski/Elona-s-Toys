@@ -27,14 +27,14 @@ export default function About() {
       <BlurFade className="max-w-4xl mx-auto">
         {/* Hero intro */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[var(--purple-primary)]/10 text-[var(--purple-primary)] mb-6 ring-2 ring-[var(--purple-primary)]/20">
-            <span className="text-4xl">🧸</span>
+          <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-[var(--purple-primary)]/10 text-[var(--purple-primary)] mb-6 ring-2 ring-[var(--purple-primary)]/20">
+            <Image src="/images/placeholder-bear.png" alt="Elona's Toys bear" width={120} height={120} className="w-full h-full object-contain drop-shadow-lg" />
           </div>
           <h1 className="font-heading text-4xl md:text-5xl font-bold text-[var(--ink)] mb-4 tracking-tight">
             About Us
           </h1>
           <p className="text-lg text-[var(--ink-muted)] leading-relaxed max-w-2xl mx-auto">
-            Elona\'s Toys is your one-stop kids store in Khaldeh, Lebanon — right beside Rammal
+            Elona&apos;s Toys is your one-stop kids store in Khaldeh, Lebanon — right beside Rammal
             Supermarket. We believe every child deserves toys that spark joy, imagination, and
             learning.
           </p>
@@ -55,7 +55,7 @@ export default function About() {
                 <span>✨</span> Our Story
               </h2>
               <p className="text-[var(--ink)] leading-relaxed">
-                Elona\'s Toys is your one-stop kids store, bringing quality toys and essentials to
+                Elona&apos;s Toys is your one-stop kids store, bringing quality toys and essentials to
                 families across Lebanon. From teddy bears to educational games, we handpick every
                 item with care.
               </p>
@@ -84,10 +84,10 @@ export default function About() {
 
           <Card className="p-8 text-center border-[var(--purple-primary)]/30 bg-[var(--surface-elevated)] shadow-[var(--shadow-purple)]">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[var(--purple-primary)]/20 text-[var(--purple-primary)] mb-4 ring-2 ring-[var(--purple-primary)]/30">
-              <span className="text-3xl">🧸</span>
+              <Image src="/images/placeholder-bear.png" alt="Elona's Toys bear" width={64} height={64} className="w-full h-full object-contain" />
             </div>
             <CardTitle className="text-[var(--purple-primary)] mb-2">
-              Elona\'s Toys
+              Elona&apos;s Toys
             </CardTitle>
             <p className="text-[var(--ink-muted)] mb-6">
               {ADDRESS_LINE}<br />
@@ -121,7 +121,7 @@ export default function About() {
                 See our toys in action — unboxings, playtime, new arrivals, and customer shoutouts.
                 We post fresh videos daily with toys for ages 0–12 Months through 9+ Years.
                 <br /><br />
-                <strong className="text-[var(--ink)]">Guide:</strong> Tap "Open on Instagram"
+                <strong className="text-[var(--ink)]">Guide:</strong> Tap &quot;Open on Instagram&quot;
                 below, then hit Follow so you never miss a restock or special offer. Tag{' '}
                 <strong className="text-[var(--ink)]">@elonastoys</strong> in your toy photos for a
                 chance to be featured!
@@ -157,7 +157,7 @@ export default function About() {
                 Short, fun videos of our best toys — squishies, dolls, ride-ons, STEM kits, and
                 more. Watch kids play, see toy demos, and catch behind-the-scenes from Khaldeh.
                 <br /><br />
-                <strong className="text-[var(--ink)]">Guide:</strong> Tap "Open on TikTok" below,
+                <strong className="text-[var(--ink)]">Guide:</strong> Tap &quot;Open on TikTok&quot; below,
                 then Follow @elonas.toys. Like and comment on your favorite toys to let us know
                 what to restock next!
               </>
@@ -196,7 +196,7 @@ export default function About() {
                 <strong className="text-[var(--ink)]">Phone:</strong> {PHONE}<br />
                 <strong className="text-[var(--ink)]">Delivery:</strong> Available across Lebanon{' '}
                 — Whish Money or Pay Upon Delivery.<br /><br />
-                <strong className="text-[var(--ink)]">Guide:</strong> Tap "Open in Maps" below for
+                <strong className="text-[var(--ink)]">Guide:</strong> Tap &quot;Open in Maps&quot; below for
                 turn-by-turn directions, or call ahead to check stock before you visit.
               </>
             }
