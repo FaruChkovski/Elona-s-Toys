@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Camera, Music2 } from 'lucide-react'
+import Image from 'next/image'
 import { prisma } from '@/lib/prisma'
 import { BlurFade } from '@/components/motion-presets/BlurFade'
 import { StaggerContainer } from '@/components/motion-presets/StaggerContainer'
@@ -139,14 +139,14 @@ export default async function Home() {
             <p className="mb-10 text-[var(--ink-muted)]">See our toys in action on Instagram and TikTok.</p>
           </BlurFade>
           <div className="flex justify-center gap-6">
-            <Button asChild variant="outline" size="icon" className="h-12 w-12 rounded-full">
+            <Button asChild variant="outline" size="icon" className="h-32 w-32 rounded-full">
               <a href="https://instagram.com/elonastoys" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <Camera className="h-5 w-5" />
+                <Image src="/icons/instagram.png" alt="" width={128} height={128} className="h-full w-full rounded-full" />
               </a>
             </Button>
-            <Button asChild variant="outline" size="icon" className="h-12 w-12 rounded-full">
-              <a href="https://tiktok.com/@elonastoys" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-                <Music2 className="h-5 w-5" />
+            <Button asChild variant="outline" size="icon" className="h-32 w-32 rounded-full bg-white">
+              <a href="https://www.tiktok.com/@elonas.toys" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                <Image src="/icons/tiktok.png" alt="" width={128} height={128} className="h-full w-full rounded-full" />
               </a>
             </Button>
           </div>
