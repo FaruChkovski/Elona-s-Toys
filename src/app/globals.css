@@ -1,57 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --color-primary: #8E44AD;
-  --color-accent: #F1C40F;
-  --color-surface: #F7F3FB;
-  --color-border: #D8C4E8;
-  --color-text: #2A2A2A;
-  --color-text-muted: #6B6B6B;
+  --bg-page: #FFFFFF;
+  --bg-subtle: #FAF8FC;
+  --bg-tint: #F4EFFB;
+  --surface: #FFFFFF;
+  --border: #E5DCF6;
+  --ink: #1C1924;
+  --ink-muted: #5A5568;
+  --purple-primary: #6D3FD9;
+  --purple-dark: #562BB8;
+  --purple-soft: #8B5CF6;
+  --berry-accent: #C0488A;
+  --sale-red: #D93B4E;
   --radius: 20px;
   --radius-sm: 8px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--color-primary);
-  --color-accent: var(--color-accent);
-  --color-surface: var(--color-surface);
-  --color-border: var(--color-border);
-  --color-text: var(--color-text);
-  --color-text-muted: var(--color-text-muted);
+  --color-background: var(--bg-page);
+  --color-foreground: var(--ink);
+  --color-primary: var(--purple-primary);
+  --color-accent: var(--berry-accent);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-muted);
   --radius: var(--radius);
   --radius-sm: var(--radius-sm);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1A0B2E;
-    --foreground: #F8F5FF;
-    --color-surface: #2A1B3E;
-    --color-border: #6B4FA1;
-    --color-primary: #B37FE0;
-  }
+  --font-fredoka: var(--font-fredoka);
+  --font-plus-jakarta-sans: var(--font-plus-jakarta-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+  background: var(--bg-page);
+  color: var(--ink);
+  font-family: var(--font-plus-jakarta-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-fredoka);
+  font-weight: 700;
+  color: var(--ink);
 }
 
 /* ============================================================
-   Animated background layer — Elona's Toys
+   Animated background layer — Elona's Toys (purple theme)
    Soft, slow-moving gradient blobs painted behind all content.
    Compositor-friendly: fixed layer, only repaint-level properties
-   animated (background-position, a registered angle custom prop),
-   zero layout-affecting properties → no layout thrashing.
+   animated → no layout thrashing.
    ============================================================ */
-
 :root {
   --bg-angle: 0deg;
 }
@@ -76,15 +78,15 @@ body::before {
   position: fixed;
   inset: -12% -12% -12% -12%;
   z-index: -1;
-  background-color: var(--background);
+  background-color: var(--bg-page);
   background-image:
     radial-gradient(circle at var(--bg-x, 25%) var(--bg-y, 30%),
-      color-mix(in srgb, var(--color-primary) 65%, transparent),
+      color-mix(in srgb, var(--purple-primary) 65%, transparent),
       transparent 50%),
     radial-gradient(circle at var(--bg-x2, 75%) var(--bg-y2, 70%),
-      color-mix(in srgb, var(--color-accent) 55%, transparent),
+      color-mix(in srgb, var(--purple-soft) 55%, transparent),
       transparent 50%),
-    linear-gradient(var(--bg-angle), var(--color-surface), var(--color-primary));
+    linear-gradient(var(--bg-angle), var(--surface), var(--purple-primary));
   background-size: 300% 300%;
   animation:
     bg-drift 20s ease-in-out infinite alternate,
@@ -112,8 +114,8 @@ body::before {
     transform: scale(1);
     background-image: linear-gradient(
       135deg,
-      var(--color-surface),
-      color-mix(in srgb, var(--color-primary) 35%, var(--color-surface))
+      var(--bg-tint),
+      color-mix(in srgb, var(--purple-primary) 35%, var(--bg-tint))
     );
     background-size: auto;
   }

@@ -73,36 +73,36 @@ export default async function Catalog({ searchParams }: { searchParams: { catego
     <section className="py-16 px-4">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-heading text-[var(--color-primary)] mb-2">
+          <h1 className="font-fredoka text-3xl md:text-4xl font-bold text-[var(--ink)] mb-2">
             Catalog
           </h1>
-          <p className="text-[var(--color-text-muted)]">
+          <p className="text-[var(--ink-muted)]">
             Browse all our toys — filter by age, category, or search by name.
           </p>
         </div>
 
         {/* Search + Filters */}
-        <div className="mb-8 bg-[var(--color-surface)] rounded-2xl p-6 border border-[var(--color-border)]">
+        <div className="mb-8 bg-[var(--surface)] rounded-2xl p-6 border border-[var(--border)]">
           <div className="flex flex-col lg:flex-row gap-4 items-end lg:items-start">
             <div className="flex-1">
-              <label className="block text-sm font-medium mb-2 text-[var(--color-text-muted)]">Search toys</label>
+              <label className="block text-sm font-medium mb-2 text-[var(--ink-muted)]">Search toys</label>
               <input
                 type="text"
                 defaultValue={searchParams.search ?? ''}
                 placeholder="Search by name, age, or category..."
-                className="w-full px-4 py-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+                className="w-full px-4 py-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--purple-primary)]"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
               <div>
-                <label className="block text-sm font-medium mb-2 text-[var(--color-text-muted)]">Filter by Age</label>
+                <label className="block text-sm font-medium mb-2 text-[var(--ink-muted)]">Filter by Age</label>
                 <div className="flex flex-wrap gap-2">
                   {ageBrackets.map((bracket) => (
                     <button
                       key={bracket}
-                      className={`px-3 py-2 rounded-lg text-sm border text-[var(--color-text)] hover:bg-[var(--color-primary)] hover:text-white transition-colors ${
-                        searchParams.age === bracket ? 'bg-[var(--color-primary)] text-white' : 'bg-[var(--color-surface)] border-[var(--color-border)]'
+                      className={`px-3 py-2 rounded-lg text-sm border text-[var(--ink)] hover:bg-[var(--purple-primary)] hover:text-white transition-colors ${
+                        searchParams.age === bracket ? 'bg-[var(--purple-primary)] text-white' : 'bg-[var(--surface)] border-[var(--border)]'
                       }`}
                     >
                       {bracket}
@@ -111,13 +111,13 @@ export default async function Catalog({ searchParams }: { searchParams: { catego
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium mb-2 text-[var(--color-text-muted)]">Filter by Category</label>
+                <label className="block text-sm font-medium mb-2 text-[var(--ink-muted)]">Filter by Category</label>
                 <div className="flex flex-wrap gap-2">
                   {allCategories.map((cat) => (
                     <button
                       key={cat}
-                      className={`px-3 py-2 rounded-lg text-sm border text-[var(--color-text)] hover:bg-[var(--color-primary)] hover:text-white transition-colors ${
-                        searchParams.category === cat ? 'bg-[var(--color-primary)] text-white' : 'bg-[var(--color-surface)] border-[var(--color-border)]'
+                      className={`px-3 py-2 rounded-lg text-sm border text-[var(--ink)] hover:bg-[var(--purple-primary)] hover:text-white transition-colors ${
+                        searchParams.category === cat ? 'bg-[var(--purple-primary)] text-white' : 'bg-[var(--surface)] border-[var(--border)]'
                       }`}
                     >
                       {cat}
@@ -131,15 +131,15 @@ export default async function Catalog({ searchParams }: { searchParams: { catego
 
         {/* Result count */}
         <div className="mb-6 flex items-center gap-2">
-          <span className="font-semibold text-[var(--color-text)]">{products.length}</span>
-          <span className="text-[var(--color-text-muted)]">results</span>
+          <span className="font-semibold text-[var(--ink)]">{products.length}</span>
+          <span className="text-[var(--ink-muted)]">results</span>
         </div>
 
         {/* Product grid */}
         <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {products.length > 0 ? (
             products.map((p) => (
-              <SpringCard key={p.id} className="card p-4 flex flex-col border-[var(--color-border)] hover:border-[var(--color-primary)]">
+              <SpringCard key={p.id} className="card p-4 flex flex-col border-[var(--border)] hover:border-[var(--purple-primary)]">
                 <Link href={`/product/${p.id}`} className="block">
                   {Array.isArray(p.images) && p.images[0] ? (
                     <Image
@@ -151,17 +151,17 @@ export default async function Catalog({ searchParams }: { searchParams: { catego
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
                   ) : (
-                    <div className="w-full h-40 rounded-lg bg-[var(--color-border)] mb-4 flex items-center justify-center text-4xl">
+                    <div className="w-full h-40 rounded-lg bg-[var(--border)] mb-4 flex items-center justify-center text-4xl">
                       🧸
                     </div>
                   )}
                 </Link>
-                <h3 className="text-lg font-heading text-[var(--color-primary)] mb-1 line-clamp-1">{p.name}</h3>
-                <p className="text-[var(--color-text-muted)] text-sm mb-3">{p.ageBracket} · {p.category}</p>
+                <h3 className="text-lg font-fredoka font-bold text-[var(--purple-primary)] mb-1 line-clamp-1">{p.name}</h3>
+                <p className="text-[var(--ink-muted)] text-sm mb-3">{p.ageBracket} · {p.category}</p>
                 <div className="mt-auto flex items-center justify-between">
-                  <span className="font-bold text-[var(--color-text)]">$ {p.price}</span>
+                  <span className="font-bold text-[var(--ink)]">$ {p.price}</span>
                   <span className={`text-xs font-semibold px-2 py-1 rounded-full ${
-                    p.stock === 'In Stock' ? 'bg-green-100 text-green-700' : p.stock === 'Low Stock' ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700'
+                    p.stock === 'In Stock' ? 'bg-[var(--purple-primary)]/10 text-[var(--purple-primary)]' : p.stock === 'Low Stock' ? 'bg-[var(--berry-accent)]/10 text-[var(--berry-accent)]' : 'bg-[var(--sale-red)]/10 text-[var(--sale-red)]'
                   }`}>
                     {p.stock}
                   </span>
@@ -170,9 +170,9 @@ export default async function Catalog({ searchParams }: { searchParams: { catego
               </SpringCard>
             ))
           ) : (
-            <div className="col-span-full text-center py-20 text-[var(--color-text-muted)]">
+            <div className="col-span-full text-center py-20 text-[var(--ink-muted)]">
               <span className="text-4xl mb-4 block">🔍</span>
-              <h3 className="text-xl font-heading mb-2">No toys found</h3>
+              <h3 className="text-xl font-fredoka font-bold mb-2">No toys found</h3>
               <p>Try adjusting your filters or search.</p>
             </div>
           )}

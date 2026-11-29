@@ -33,12 +33,12 @@ export function ProductGallery({ images, name, altPrefix = '' }: ProductGalleryP
             alt={`${altPrefix}${name}`}
             width={1200}
             height={1200}
-            className="w-full h-64 object-cover rounded-2xl border border-[var(--color-border)] cursor-pointer transition-opacity hover:opacity-90"
+            className="w-full h-64 object-cover rounded-2xl border border-[var(--border)] cursor-pointer transition-opacity hover:opacity-90"
             sizes="(max-width: 1024px) 100vw, 50vw"
             onClick={() => firstImage && openLightbox(firstImage)}
           />
         ) : (
-          <div className="w-full h-64 rounded-2xl bg-[var(--color-border)] flex items-center justify-center text-5xl">
+          <div className="w-full h-64 rounded-2xl bg-[var(--border)] flex items-center justify-center text-5xl">
             🧸
           </div>
         )}
@@ -54,7 +54,7 @@ export function ProductGallery({ images, name, altPrefix = '' }: ProductGalleryP
               alt=""
               width={300}
               height={300}
-              className="w-full h-20 object-cover rounded-lg border border-[var(--color-border)] hover:opacity-80 transition-opacity cursor-pointer"
+              className="w-full h-20 object-cover rounded-lg border border-[var(--border)] hover:opacity-80 transition-opacity cursor-pointer"
               sizes="(max-width: 1024px) 33vw, 15vw"
               onClick={() => openLightbox(img)}
             />

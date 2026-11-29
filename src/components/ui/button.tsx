@@ -8,9 +8,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
-        accent: 'bg-accent text-accent-foreground hover:bg-accent/90',
-        ghost: 'hover:bg-accent hover:text-accent-foreground',
+        default:
+          'bg-[var(--purple-primary)] text-white hover:bg-[var(--purple-dark)]',
+        accent:
+          'bg-[var(--berry-accent)] text-white hover:bg-[var(--purple-dark)]',
+        ghost:
+          'border border-[var(--border)] bg-transparent text-[var(--ink)] hover:bg-[var(--bg-tint)]',
       },
       size: {
         default: 'h-10 px-4 py-2',

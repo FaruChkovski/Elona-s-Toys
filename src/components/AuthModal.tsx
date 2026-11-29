@@ -78,13 +78,13 @@ export function AuthModal({ open, onClose }: { open: boolean; onClose: () => voi
             exit={{ scale: 0.95, opacity: 0 }}
             transition={{ type: "spring", stiffness: 400, damping: 25 }}
             id="auth-modal-title"
-            className="max-w-md w-full max-h-[90dvh] overflow-y-auto bg-[var(--color-surface)] rounded-2xl p-6 border border-[var(--color-border)] shadow-2xl"
+            className="max-w-md w-full max-h-[90dvh] overflow-y-auto bg-[var(--surface)] rounded-2xl p-6 border border-[var(--border)] shadow-2xl"
             onClick={(e) => e.stopPropagation()}>
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-heading text-[var(--color-primary)]">
+              <h2 className="text-xl font-fredoka font-bold text-[var(--ink)]">
                 {mode === "signin" ? "Sign In" : "Create Account"}
               </h2>
-              <button onClick={onClose} className="text-[var(--color-text-muted)] hover:text-[var(--color-text)]">
+              <button onClick={onClose} className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
                 ×
               </button>
             </div>
@@ -92,12 +92,12 @@ export function AuthModal({ open, onClose }: { open: boolean; onClose: () => voi
             <button
               onClick={handleGoogle}
               disabled={loading}
-              className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-[var(--color-border)] rounded-lg bg-[var(--color-surface)] text-[var(--color-text)] hover:bg-accent transition-colors disabled:opacity-60"
+              className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-[var(--border)] rounded-lg bg-[var(--bg-subtle)] text-[var(--ink)] hover:bg-[var(--bg-tint)] transition-colors disabled:opacity-60"
             >
               🔑 Continue with Google
             </button>
 
-            <hr className="my-6 border-[var(--color-border)]" />
+            <hr className="my-6 border-[var(--border)]" />
 
             <div className="space-y-3">
               <input
@@ -106,7 +106,7 @@ export function AuthModal({ open, onClose }: { open: boolean; onClose: () => voi
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={loading}
-                className="w-full px-4 py-3 rounded-lg border border-[var(--color-border)] bg-transparent text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+                className="w-full px-4 py-3 rounded-lg border border-[var(--border)] bg-transparent text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--purple-primary)]"
               />
               <input
                 type="password"
@@ -114,7 +114,7 @@ export function AuthModal({ open, onClose }: { open: boolean; onClose: () => voi
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={loading}
-                className="w-full px-4 py-3 rounded-lg border border-[var(--color-border)] bg-transparent text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+                className="w-full px-4 py-3 rounded-lg border border-[var(--border)] bg-transparent text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--purple-primary)]"
               />
               {mode === "signup" && (
                 <input
@@ -123,29 +123,29 @@ export function AuthModal({ open, onClose }: { open: boolean; onClose: () => voi
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   disabled={loading}
-                  className="w-full px-4 py-3 rounded-lg border border-[var(--color-border)] bg-transparent text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+                  className="w-full px-4 py-3 rounded-lg border border-[var(--border)] bg-transparent text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--purple-primary)]"
                 />
               )}
               <button
                 onClick={() => handleEmail(mode === "signup")}
                 disabled={loading}
-                className="w-full px-4 py-3 rounded-full bg-[var(--color-primary)] text-white font-semibold hover:opacity-90 disabled:opacity-60 transition-colors"
+                className="w-full px-4 py-3 rounded-full bg-[var(--purple-primary)] text-white font-semibold hover:bg-[var(--purple-dark)] disabled:opacity-60 transition-colors"
               >
                 {loading ? "Signing in..." : mode === "signin" ? "Sign In" : "Create Account"}
               </button>
             </div>
 
             {error && (
-              <p className="mt-3 text-sm text-red-500 text-center">{error}</p>
+              <p className="mt-3 text-sm text-[var(--sale-red)] text-center">{error}</p>
             )}
 
-            <p className="mt-6 text-sm text-[var(--color-text-muted)] text-center">
+            <p className="mt-6 text-sm text-[var(--ink-muted)] text-center">
               {mode === "signin"
                 ? "Don't have an account?"
                 : "Already have an account?"}
               <button
                 onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-                className="ml-1 text-[var(--color-primary)] font-semibold hover:underline"
+                className="ml-1 text-[var(--purple-primary)] font-semibold hover:underline"
               >
                 {mode === "signin" ? "Create account" : "Sign in"}
               </button>

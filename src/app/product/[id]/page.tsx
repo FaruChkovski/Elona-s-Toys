@@ -40,15 +40,15 @@ export default async function ProductDetail({
     return (
       <section className="py-20 px-4">
         <div className="max-w-xl mx-auto text-center">
-          <h1 className="text-3xl font-heading text-[var(--color-primary)] mb-4">
+          <h1 className="text-3xl font-fredoka font-bold text-[var(--purple-primary)] mb-4">
             Product not found
           </h1>
-          <p className="text-[var(--color-text-muted)] mb-6">
+          <p className="text-[var(--ink-muted)] mb-6">
             The toy you&apos;re looking for doesn&apos;t exist.
           </p>
           <a
             href="/catalog"
-            className="px-8 py-4 bg-[var(--color-primary)] text-white rounded-full font-semibold hover:opacity-90 transition-colors"
+            className="px-8 py-4 bg-[var(--purple-primary)] text-white rounded-full font-semibold hover:opacity-90 transition-colors"
           >
             Browse Catalog
           </a>
@@ -63,7 +63,7 @@ export default async function ProductDetail({
         <nav className="mb-8">
           <a
             href="/catalog"
-            className="text-sm text-[var(--color-primary)] hover:underline flex items-center gap-1"
+            className="text-sm text-[var(--purple-primary)] hover:underline flex items-center gap-1"
           >
             ← Back to Catalog
           </a>
@@ -79,41 +79,37 @@ export default async function ProductDetail({
 
           {/* Product info */}
           <div className="lg:col-span-1 space-y-6">
-            <h1 className="text-3xl md:text-4xl font-heading text-[var(--color-primary)]">
+            <h1 className="text-3xl md:text-4xl font-fredoka font-bold text-[var(--purple-primary)]">
               {product.name}
             </h1>
             {product.nameAr && (
-              <p className="text-lg text-[var(--color-text-muted)]">{product.nameAr}</p>
+              <p className="text-lg text-[var(--ink-muted)]">{product.nameAr}</p>
             )}
             <div className="flex items-center gap-3 mb-2">
-              <span className="px-3 py-1 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] text-sm text-[var(--color-text)]">
+              <span className="px-3 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] text-sm text-[var(--ink)]">
                 {product.ageBracket}
               </span>
-              <span className="px-3 py-1 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] text-sm text-[var(--color-text)]">
+              <span className="px-3 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] text-sm text-[var(--ink)]">
                 {product.category}
               </span>
               <span className={`px-3 py-1 rounded-full text-sm font-semibold ${
-                product.stock === 'In Stock'
-                  ? 'bg-green-100 text-green-700 border-green-200'
-                  : product.stock === 'Low Stock'
-                  ? 'bg-yellow-100 text-yellow-700 border-yellow-200'
-                  : 'bg-red-100 text-red-700 border-red-200'
+                product.stock === 'In Stock' ? 'bg-[var(--purple-primary)]/10 text-[var(--purple-primary)] border-[var(--purple-primary)]/30' : product.stock === 'Low Stock' ? 'bg-[var(--berry-accent)]/10 text-[var(--berry-accent)] border-[var(--berry-accent)]/30' : 'bg-[var(--sale-red)]/10 text-[var(--sale-red)] border-[var(--sale-red)]/30'
               }`}>
                 {product.stock}
               </span>
             </div>
-            <p className="text-2xl font-bold text-[var(--color-text)]">
+            <p className="text-2xl font-bold text-[var(--ink)]">
               $ {product.price}
             </p>
-            <p className="text-[var(--color-text-muted)] leading-relaxed">
+            <p className="text-[var(--ink-muted)] leading-relaxed">
               {product.description}
             </p>
             {product.details && (
-              <div className="pt-4 border-t border-[var(--color-border)]">
-                <p className="text-sm font-semibold text-[var(--color-primary)] mb-2">
+              <div className="pt-4 border-t border-[var(--border)]">
+                <p className="text-sm font-semibold text-[var(--purple-primary)] mb-2">
                   Details
                 </p>
-                <p className="text-[var(--color-text-muted)] leading-relaxed">
+                <p className="text-[var(--ink-muted)] leading-relaxed">
                   {product.details}
                 </p>
               </div>
@@ -130,7 +126,7 @@ export default async function ProductDetail({
                 href={`https://wa.me/96178702712?text=Hi%20Elona's%20Toys%2C%20I%20am%20interested%20in%20${encodeURIComponent(product.name)}%20(%24${product.price})`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full px-8 py-4 bg-[#F1C40F] text-black rounded-full font-bold text-center hover:opacity-90 transition-colors flex items-center justify-center gap-2"
+                className="w-full px-8 py-4 bg-[var(--berry-accent)] text-white rounded-full font-bold text-center hover:bg-[var(--purple-dark)] transition-colors flex items-center justify-center gap-2"
               >
                 💬 Order via WhatsApp
               </a>

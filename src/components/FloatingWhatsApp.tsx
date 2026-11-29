@@ -17,7 +17,7 @@ export function FloatingWhatsApp() {
         stiffness: 400,
         damping: 25,
       }}
-      className="fixed bottom-[30px] right-[24px] z-[70] flex items-center justify-center w-14 h-14 bg-[#F1C40F] rounded-full shadow-lg shadow-black/20 focus:outline-none focus:ring-4 focus:ring-[#F1C40F]/40"
+      className="fixed bottom-[30px] right-[24px] z-[70] flex items-center justify-center w-14 h-14 bg-[var(--purple-soft)] rounded-full shadow-lg shadow-black/20 focus:outline-none focus:ring-4 focus:ring-[var(--purple-soft)]/40"
       aria-label="Chat on WhatsApp"
     >
       <span className="text-2xl">💬</span>

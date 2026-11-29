@@ -39,26 +39,25 @@ export function Header({ user: initialUser }: { user: { name?: string | null; em
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-surface)]/80 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
               <Link href="/" className="flex items-center gap-2">
                 <Image
                   src="/images/logo.png"
-                  alt="Elona's Toys logo"
+                  alt="Elona&apos;s Toys logo"
                   width={1024}
                   height={1024}
                   className="w-10 h-10 object-cover"
                 />
-                <span className="text-2xl font-bold text-[var(--color-primary)] tracking-tighter">E</span>
-                <span className="font-heading text-xl font-bold">lona&apos;s Toys</span>
+                <span className="font-fredoka text-2xl font-bold text-[var(--ink)] tracking-tighter">Elona&apos;s Toys</span>
               </Link>
             </div>
 
-            <nav className="hidden md:flex items-center gap-6 text-sm">
+            <nav className="hidden md:flex items-center gap-6 text-sm font-plus-jakarta-sans">
               {NAV.map((n) => (
-                <Link key={n.href} href={n.href} className="hover:text-[var(--color-primary)] transition-colors">
+                <Link key={n.href} href={n.href} className="hover:text-[var(--purple-primary)] transition-colors">
                   {n.label}
                 </Link>
               ))}
@@ -68,7 +67,7 @@ export function Header({ user: initialUser }: { user: { name?: string | null; em
               <Button variant="ghost" size="sm" onClick={() => setDark((d) => !d)} aria-label="Toggle theme">
                 {dark ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
               </Button>
-              <Link href="https://wa.me/96178702712" target="_blank" rel="noopener noreferrer" className="hidden sm:flex items-center gap-2 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-primary)]">
+              <Link href="https://wa.me/96178702712" target="_blank" rel="noopener noreferrer" className="hidden sm:flex items-center gap-2 text-xs text-[var(--ink-muted)] hover:text-[var(--purple-primary)] font-plus-jakarta-sans">
                 <Mail className="w-3 h-3" /> WhatsApp
               </Link>
               <Button
@@ -94,7 +93,7 @@ export function Header({ user: initialUser }: { user: { name?: string | null; em
               >
                 <ShoppingCart className="w-5 h-5" />
                 {itemCount > 0 && (
-                  <span className="absolute top-0 right-0 h-4 w-4 rounded-full bg-accent text-[var(--color-text)] text-[10px] flex items-center justify-center font-bold border border-[var(--color-border)]">
+                  <span className="absolute top-0 right-0 h-4 w-4 rounded-full bg-[var(--purple-primary)] text-white text-[10px] flex items-center justify-center font-bold border border-[var(--border)]">
                     {itemCount > 9 ? '9+' : itemCount}
                   </span>
                 )}
@@ -109,16 +108,16 @@ export function Header({ user: initialUser }: { user: { name?: string | null; em
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                className={cn('md:hidden transition-all absolute top-full left-0 right-0 border-t border-[var(--color-border)] bg-[var(--color-surface)] max-h-[85dvh] overflow-y-auto', menuOpen ? '' : 'hidden')}
+                className={cn('md:hidden transition-all absolute top-full left-0 right-0 border-t border-[var(--border)] bg-[var(--surface)] max-h-[85dvh] overflow-y-auto', menuOpen ? '' : 'hidden')}
                 onKeyDown={(e) => { if (e.key === 'Escape') setMenuOpen(false) }}
               >
                 <StaggerContainer className="px-4 py-4 space-y-3">
                   {NAV.map((n) => (
-                    <Link key={n.href} href={n.href} className="block px-4 py-2 rounded-lg hover:bg-accent/50 transition-colors" onClick={() => setMenuOpen(false)}>
+                    <Link key={n.href} href={n.href} className="block px-4 py-2 rounded-lg hover:bg-[var(--bg-tint)] transition-colors" onClick={() => setMenuOpen(false)}>
                       {n.label}
                     </Link>
                   ))}
-                  <div className="pt-4 border-t border-[var(--color-border)] flex gap-2">
+                  <div className="pt-4 border-t border-[var(--border)] flex gap-2">
                     <Button variant="ghost" onClick={() => setDark((d) => !d)} className="flex-1">
                       {dark ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
                     </Button>
