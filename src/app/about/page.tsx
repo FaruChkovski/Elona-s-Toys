@@ -27,8 +27,8 @@ export default function About() {
       <BlurFade className="max-w-4xl mx-auto">
         {/* Hero intro */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-[var(--purple-primary)]/10 text-[var(--purple-primary)] mb-6 ring-2 ring-[var(--purple-primary)]/20">
-            <Image src="/images/placeholder-bear.png" alt="Elona's Toys bear" width={120} height={120} className="w-full h-full object-contain drop-shadow-lg" />
+          <div className="flex justify-center mb-6">
+            <Image src="/images/placeholder-bear.png" alt="Elona's Toys bear" width={200} height={200} className="drop-shadow-lg" />
           </div>
           <h1 className="font-heading text-4xl md:text-5xl font-bold text-[var(--ink)] mb-4 tracking-tight">
             About Us
@@ -83,8 +83,8 @@ export default function About() {
           </div>
 
           <Card className="p-8 text-center border-[var(--purple-primary)]/30 bg-[var(--surface-elevated)] shadow-[var(--shadow-purple)]">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[var(--purple-primary)]/20 text-[var(--purple-primary)] mb-4 ring-2 ring-[var(--purple-primary)]/30">
-              <Image src="/images/placeholder-bear.png" alt="Elona's Toys bear" width={64} height={64} className="w-full h-full object-contain" />
+            <div className="flex justify-center mb-4">
+              <Image src="/images/placeholder-bear.png" alt="Elona's Toys bear" width={96} height={96} className="drop-shadow-lg" />
             </div>
             <CardTitle className="text-[var(--purple-primary)] mb-2">
               Elona&apos;s Toys
