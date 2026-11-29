@@ -28,7 +28,7 @@ export default function About() {
         {/* Hero intro */}
         <div className="text-center mb-16">
           <div className="flex justify-center mb-6">
-            <Image src="/images/placeholder-bear.png" alt="Elona's Toys bear" width={200} height={200} className="drop-shadow-lg" />
+            <Image src="/images/placeholder-bear.png" alt="Elona's Toys bear" width={300} height={250} className="drop-shadow-lg" />
           </div>
           <h1 className="font-heading text-4xl md:text-5xl font-bold text-[var(--ink)] mb-4 tracking-tight">
             About Us
