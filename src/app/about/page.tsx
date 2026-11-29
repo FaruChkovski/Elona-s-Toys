@@ -44,19 +44,6 @@ export default function About() {
             Upon Delivery.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2"
-            >
-              <Button size="sm" className="bg-[#25D366] hover:bg-[#128C7E] text-white shadow-lg shadow-[var(--shadow-berry)]">
-                📱 Message on WhatsApp
-              </Button>
-            </a>
-            <Link href="/catalog">
-              <Button size="sm">Shop Now</Button>
-            </Link>
           </div>
         </div>
 
@@ -116,8 +103,8 @@ export default function About() {
               rel="noopener noreferrer"
               className="w-full"
             >
-              <Button size="lg" variant="accent" className="w-full">
-                WhatsApp Us
+              <Button size="lg" variant="default" className="w-full bg-[#25D366] hover:bg-[#128C7E] text-[#12071f] font-bold">
+                📱 WhatsApp Us
               </Button>
             </a>
           </Card>
@@ -147,13 +134,15 @@ export default function About() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2"
             >
-              <Button size="sm" variant="outline">
-                <Image src="/icons/instagram.png" alt="Instagram" width={18} height={18} className="shrink-0" />
+              <Button size="lg" variant="outline" className="px-6 py-3">
+                <Image src="/icons/instagram.png" alt="Instagram" width={20} height={20} className="shrink-0 mr-2" />
                 Open on Instagram
               </Button>
             </a>
             <Link href="/catalog" className="ml-auto">
-              <Button size="sm">Shop Now</Button>
+              <Button size="lg" variant="default" className="px-6 py-3">
+                🛍️ Shop Catalog
+              </Button>
             </Link>
           </SocialCard>
         </section>
@@ -180,13 +169,15 @@ export default function About() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2"
             >
-              <Button size="sm" variant="outline">
-                <Image src="/icons/tiktok.png" alt="TikTok" width={18} height={18} className="shrink-0" />
+              <Button size="lg" variant="outline" className="px-6 py-3">
+                <Image src="/icons/tiktok.png" alt="TikTok" width={20} height={20} className="shrink-0 mr-2" />
                 Open on TikTok
               </Button>
             </a>
             <Link href="/catalog" className="ml-auto">
-              <Button size="sm">Shop Now</Button>
+              <Button size="lg" variant="default" className="px-6 py-3">
+                🛍️ Shop Catalog
+              </Button>
             </Link>
           </SocialCard>
         </section>
@@ -216,12 +207,14 @@ export default function About() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2"
             >
-              <Button size="sm" variant="accent">
+              <Button size="lg" variant="accent" className="px-6 py-3">
                 <span>🗺️</span> Open in Google Maps
               </Button>
             </a>
             <Link href="/catalog" className="ml-auto">
-              <Button size="sm">Shop Now</Button>
+              <Button size="lg" variant="default" className="px-6 py-3">
+                🛍️ Shop Catalog
+              </Button>
             </Link>
           </SocialCard>
         </section>
