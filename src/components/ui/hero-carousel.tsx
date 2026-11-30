@@ -76,7 +76,7 @@ export function HeroCarousel() {
 
   return (
     <section
-      className="relative flex h-[100dvh] items-start justify-center overflow-hidden px-4 py-0 md:px-12"
+      className="relative flex h-[100dvh] items-center justify-center overflow-hidden px-4 py-0 md:px-12"
       onMouseEnter={() => { pausedRef.current = true; }}
       onMouseLeave={() => { pausedRef.current = false; }}
       onFocusCapture={() => { pausedRef.current = true; }}
@@ -115,6 +115,24 @@ export function HeroCarousel() {
                     )}
                   </Button>
                   </div>
+                  <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 gap-2" role="tablist" aria-label="Choose a slide">
+                    {SLIDES.map((slide, index) => (
+                      <button
+                        key={slide.title}
+                        type="button"
+                        role="tab"
+                        aria-selected={selected === index}
+                        aria-label={`Go to slide ${index + 1}: ${slide.title}`}
+                        onClick={() => api?.scrollTo(index)}
+                        className={cn(
+                          "h-2.5 rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none",
+                          selected === index
+                            ? "w-8 bg-[var(--purple-soft)]"
+                            : "w-2.5 bg-[var(--ink-muted)]/60 hover:bg-[var(--ink-muted)]",
+                        )}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </CarouselItem>
@@ -132,25 +150,6 @@ export function HeroCarousel() {
           className="right-0 z-10 border-[var(--purple-primary)]/50 bg-[var(--bg-page)]/70 text-[var(--ink)] backdrop-blur hover:bg-[var(--bg-tint)]/90"
         />
       </Carousel>
-
-      <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 gap-2" role="tablist" aria-label="Choose a slide">
-        {SLIDES.map((slide, index) => (
-          <button
-            key={slide.title}
-            type="button"
-            role="tab"
-            aria-selected={selected === index}
-            aria-label={`Go to slide ${index + 1}: ${slide.title}`}
-            onClick={() => api?.scrollTo(index)}
-            className={cn(
-              "h-2.5 rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none",
-              selected === index
-                ? "w-8 bg-[var(--purple-soft)]"
-                : "w-2.5 bg-[var(--ink-muted)]/60 hover:bg-[var(--ink-muted)]",
-            )}
-          />
-        ))}
-      </div>
     </section>
   );
 }
