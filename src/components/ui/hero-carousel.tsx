@@ -90,7 +90,7 @@ export function HeroCarousel() {
       >
         <CarouselContent>
           {SLIDES.map((slide, index) => (
-            <CarouselItem key={slide.title} className="flex items-center justify-center px-1 py-4">
+            <CarouselItem key={slide.title} className="flex items-start justify-center px-1 py-4">
               <div className="relative h-[420px] w-full overflow-hidden rounded-[28px] border border-[var(--purple-primary)]/30 bg-[var(--surface)] shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:h-[480px] md:h-[540px]">
                 <HeroCanvas active={selected === index} />
                 <div className="absolute inset-0 bg-[var(--hero-image-scrim)]" aria-hidden="true" />
