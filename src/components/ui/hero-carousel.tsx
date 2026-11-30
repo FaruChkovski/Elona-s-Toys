@@ -90,7 +90,7 @@ export function HeroCarousel() {
       >
         <CarouselContent className="h-full">
           {SLIDES.map((slide, index) => (
-            <CarouselItem key={slide.title} className="flex items-center justify-center px-1 py-0 h-full">
+            <CarouselItem key={slide.title} className="relative flex items-center justify-center px-1 py-0 h-full">
               <div className="relative h-full w-full min-h-[420px] overflow-hidden rounded-[28px] border border-[var(--purple-primary)]/30 bg-[var(--surface)] shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:min-h-[480px] md:min-h-[540px]">
                 <HeroCanvas active={selected === index} />
                 <div className="absolute inset-0 bg-[var(--hero-image-scrim)]" aria-hidden="true" />
@@ -115,25 +115,25 @@ export function HeroCarousel() {
                     )}
                   </Button>
                   </div>
-                  <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 gap-2" role="tablist" aria-label="Choose a slide">
-                    {SLIDES.map((slide, index) => (
-                      <button
-                        key={slide.title}
-                        type="button"
-                        role="tab"
-                        aria-selected={selected === index}
-                        aria-label={`Go to slide ${index + 1}: ${slide.title}`}
-                        onClick={() => api?.scrollTo(index)}
-                        className={cn(
-                          "h-2.5 rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none",
-                          selected === index
-                            ? "w-8 bg-[var(--purple-soft)]"
-                            : "w-2.5 bg-[var(--ink-muted)]/60 hover:bg-[var(--ink-muted)]",
-                        )}
-                      />
-                    ))}
-                  </div>
                 </div>
+              </div>
+              <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 gap-3" role="tablist" aria-label="Choose a slide">
+                {SLIDES.map((s, i) => (
+                  <button
+                    key={s.title}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected === i}
+                    aria-label={`Go to slide ${i + 1}: ${s.title}`}
+                    onClick={() => api?.scrollTo(i)}
+                    className={cn(
+                      "h-3 rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none",
+                      selected === i
+                        ? "w-10 bg-[var(--purple-soft)] shadow-[0_0_10px_var(--purple-soft)]"
+                        : "w-3 bg-[var(--ink-muted)]/40 hover:bg-[var(--ink-muted)]/80",
+                    )}
+                  />
+                ))}
               </div>
             </CarouselItem>
           ))}
