@@ -339,7 +339,7 @@ export function CatalogView({
                     price={product.price}
                     image={image}
                     size="full"
-                    className="w-full bg-[var(--gold)] font-semibold text-[#12071f] hover:bg-[var(--gold-dark)]"
+                    className="w-full bg-[var(--gold)] font-semibold text-[var(--gold-foreground)] hover:bg-[var(--gold-dark)]"
                   />
                   <Button
                     variant="outline"

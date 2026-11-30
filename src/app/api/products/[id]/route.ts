@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { requireUser } from '@/lib/api-auth'
 
 export async function GET(
   _req: Request,
@@ -17,6 +18,9 @@ export async function PUT(
   req: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const auth = await requireUser(req)
+  if (!auth.ok) return auth.response
+
   const { id } = await params
   const body = await req.json()
 
@@ -45,9 +49,12 @@ export async function PUT(
 }
 
 export async function DELETE(
-  _req: Request,
+  req: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const auth = await requireUser(req)
+  if (!auth.ok) return auth.response
+
   const { id } = await params
   const product = await prisma.product.delete({ where: { id } })
   if (!product) {

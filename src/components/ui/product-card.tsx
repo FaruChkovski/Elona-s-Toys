@@ -48,7 +48,7 @@ interface ProductCardProps {
 }
 
 const CART_BUTTON_CLASS =
-  'w-full bg-[var(--gold)] font-semibold text-[#12071f] hover:bg-[var(--gold-dark)]'
+  'w-full bg-[var(--gold)] font-semibold text-[var(--gold-foreground)] hover:bg-[var(--gold-dark)]'
 
 const watchlistButtonClass =
   'w-full border border-[var(--purple-primary)]/30 bg-[var(--surface-chip)] text-[var(--ink)] hover:bg-[var(--surface-chip-hover)]'
@@ -141,7 +141,7 @@ export function ProductCard({ product, discount = 29, variant = 'home' }: Produc
             className={CART_BUTTON_CLASS}
           />
         ) : (
-          <Button size="full" disabled className="w-full bg-[var(--gold)]/40 font-semibold text-[#12071f]/70">
+          <Button size="full" disabled className="w-full bg-[var(--gold)]/40 font-semibold text-[var(--gold-foreground)]/70">
             Out of Stock
           </Button>
         )}

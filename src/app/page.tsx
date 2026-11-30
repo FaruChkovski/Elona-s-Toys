@@ -8,7 +8,7 @@ import { HeroCarousel } from '@/components/ui/hero-carousel'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { ProductCard, type ProductCardProduct } from '@/components/ui/product-card'
-import { WatchlistView } from '@/components/ui/watchlist-view'
+import { LocationMap } from '@/components/ui/location-map'
 
 type Product = ProductCardProduct
 
@@ -47,9 +47,6 @@ export default async function Home() {
     <>
       {/* Hero — shadcn carousel over an animated canvas banner */}
       <HeroCarousel />
-
-      {/* Watchlist — client view reads the shared watchlist context */}
-      <WatchlistView className="px-4 pb-10 pt-0 -mt-4" />
 
       {/* Special Offers */}
       <section className="px-4 py-20">
@@ -181,6 +178,7 @@ export default async function Home() {
             <p className="mb-2"><strong className="text-[var(--purple-soft)]">📞 +961 78 702 712</strong></p>
             <p className="mb-4">Monday – Sunday, 9:00 AM – 9:30 PM</p>
             <p className="text-sm text-[var(--ink-muted)]">Delivery available across Lebanon 🇱🇧</p>
+            <LocationMap className="mt-6 h-64 w-full overflow-hidden rounded-2xl border border-[var(--border)]" />
           </Card>
         </div>
       </section>

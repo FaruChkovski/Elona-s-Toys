@@ -6,6 +6,8 @@ import { MotionProvider } from "@/components/ui/motion-provider";
 import { CartProvider } from "@/components/ui/cart-provider";
 import { WatchlistProvider } from "@/components/ui/watchlist-provider";
 import { ThemeProvider } from "@/components/ui/theme-provider";
+import { ThemeDecorations } from "@/components/ui/theme-decorations";
+import { getTheme, resolveTheme } from "@/themes/registry";
 
 const fredoka = Fredoka({
   variable: "--font-fredoka",
@@ -42,14 +44,31 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const forcedThemeId = process.env.ACTIVE_THEME
+  const forcedThemeDef = forcedThemeId ? getTheme(forcedThemeId) : undefined
+  const forcedTheme = forcedThemeDef?.id
+  const forcedMode = forcedThemeDef?.mode ?? 'dark'
+  const forcedResolved = forcedThemeDef ? resolveTheme(forcedThemeDef) : undefined
+  const inlineStyle = forcedResolved
+    ? `:root{${Object.entries(forcedResolved.tokens)
+        .map(([k, v]) => `${k}:${v}`)
+        .join(';')}}`
+    : undefined
+
   return (
     <html
       lang="en"
       suppressHydrationWarning
+      data-theme={forcedMode}
+      data-theme-id={forcedTheme ?? 'dark'}
       className={`${fredoka.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
+      <head>
+        {inlineStyle ? <style dangerouslySetInnerHTML={{ __html: inlineStyle }} /> : null}
+      </head>
       <body className="min-h-full flex flex-col">
         <ThemeProvider
+          forcedTheme={forcedTheme}
           attribute="data-theme"
           storageKey="elonas-toys-theme"
           defaultTheme="dark"
@@ -61,6 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <MotionProvider>
                 <Header user={null} />
                 <main className="flex-1">{children}</main>
+                <ThemeDecorations />
               </MotionProvider>
             </WatchlistProvider>
           </CartProvider>

@@ -56,18 +56,22 @@
   --glow-berry: rgb(236 72 153 / 0.55);
   --shadow-purple: 0 10px 15px -3px rgb(168 85 247 / 0.2), 0 4px 6px -4px rgb(168 85 247 / 0.2);
   --shadow-berry: 0 10px 15px -3px rgb(236 72 153 / 0.2), 0 4px 6px -4px rgb(236 72 153 / 0.2);
+  --gold-foreground: #12071f;
+  --whatsapp: #25D366;
+  --whatsapp-hover: #128C7E;
+  --starfield-opacity: 0.55;
 }
 
 /* Light mode — pastel lavender canvas built on the brand palette. */
 html[data-theme="light"] {
-  --bg-page: #f8f5ff;
-  --bg-subtle: #f2ecfd;
-  --bg-tint: #ece2fb;
-  --surface: #ffffff;
-  --surface-elevated: #ffffff;
-  --header-bg: rgb(255 255 255 / 0.88);
-  --hero-overlay: rgb(248 245 255 / 0.72);
-  --hero-image-scrim: rgb(248 245 255 / 0.5);
+  --bg-page: #ece5f7;
+  --bg-subtle: #e7def4;
+  --bg-tint: #e2d6f2;
+  --surface: #e9e1f5;
+  --surface-elevated: #efe9f9;
+  --header-bg: rgb(233 225 245 / 0.9);
+  --hero-overlay: rgb(236 229 247 / 0.72);
+  --hero-image-scrim: rgb(236 229 247 / 0.5);
   --border: #ded2f4;
 
   /* Ink is tinted towards violet so text never reads as flat grey */
@@ -86,15 +90,19 @@ html[data-theme="light"] {
   --success: #0e9f6e;
   --success-dark: #0b7d57;
 
-  --surface-card: #ffffff;
-  --surface-chip: #f4effb;
-  --surface-chip-hover: #eadffa;
+  --surface-card: #e9e1f5;
+  --surface-chip: #eee7f8;
+  --surface-chip-hover: #e0d3f0;
   --badge-sale: var(--sale-red);
   --badge-age: var(--purple-primary);
   --glow-purple: rgb(109 63 217 / 0.20);
   --glow-berry: rgb(192 72 138 / 0.30);
   --shadow-purple: 0 12px 28px -12px rgb(109 63 217 / 0.35);
   --shadow-berry: 0 12px 28px -12px rgb(192 72 138 / 0.30);
+  --gold-foreground: #12071f;
+  --whatsapp: #25D366;
+  --whatsapp-hover: #128C7E;
+  --starfield-opacity: 0.18;
 }
 
 @theme inline {
@@ -118,6 +126,9 @@ html[data-theme="light"] {
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
   --color-border: var(--border);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
   --color-text: var(--ink);
   --color-text-muted: var(--ink-muted);
   --radius: var(--radius);
@@ -175,7 +186,7 @@ body::after {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.55;
+  opacity: var(--starfield-opacity, 0.55);
   background-image: radial-gradient(
       1px 1px at 20px 30px,
       rgb(255 255 255 / 0.9) 50%,
@@ -200,10 +211,6 @@ body::after {
   animation: twinkle 9s ease-in-out infinite alternate;
 }
 
-html[data-theme="light"] body::after {
-  opacity: 0.18;
-}
-
 /* A gentler pastel wash in light mode — same palette, softer mix. */
 html[data-theme="light"] body::before {
   background-image: radial-gradient(
@@ -223,6 +230,10 @@ html[data-theme="light"] body::before {
     );
 }
 
+html[data-body-glow="false"] body::before {
+  display: none;
+}
+
 @keyframes twinkle {
   from {
     opacity: 0.28;
@@ -232,8 +243,30 @@ html[data-theme="light"] body::before {
   }
 }
 
+/* Christmas theme — drifting snowfall */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 0), 110vh, 0);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body::after {
     animation: none;
+  }
+  [data-theme-decorations="snow"] span {
+    animation: none !important;
+    opacity: 0.7;
   }
 }

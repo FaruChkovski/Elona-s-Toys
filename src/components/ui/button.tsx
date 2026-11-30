@@ -13,7 +13,7 @@ const buttonVariants = cva(
         accent:
           'bg-[var(--berry-accent)] text-white shadow-[var(--shadow-berry)] hover:bg-[var(--purple-dark)]',
         gold:
-          'bg-[var(--gold)] text-[#12071f] shadow-lg hover:bg-[var(--gold-dark)]',
+          'bg-[var(--gold)] text-[var(--gold-foreground)] shadow-lg hover:bg-[var(--gold-dark)]',
         success:
           'bg-[var(--success)] text-white shadow-lg hover:bg-[var(--success-dark)]',
         outline:

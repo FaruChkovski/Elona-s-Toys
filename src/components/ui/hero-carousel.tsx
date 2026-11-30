@@ -94,7 +94,7 @@ export function HeroCarousel() {
               <div className="relative h-full w-full min-h-[420px] overflow-hidden rounded-[28px] border border-[var(--purple-primary)]/30 bg-[var(--surface)] shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:min-h-[480px] md:min-h-[540px] lg:h-[calc(100dvh-10rem)] lg:min-h-[540px]">
                 <HeroCanvas active={selected === index} />
                 <div className="absolute inset-0 bg-[var(--hero-image-scrim)]" aria-hidden="true" />
-                <div className="relative flex h-full flex-col items-center justify-end pb-32 px-6 text-center">
+                <div className="relative z-10 flex h-full flex-col items-center justify-end pb-32 px-6 text-center">
                   <h2 className="mb-6 bg-gradient-to-r from-[var(--purple-soft)] to-[var(--purple-primary)] bg-clip-text font-fredoka text-4xl font-bold tracking-tighter text-transparent drop-shadow-[0_2px_12px_rgba(0,0,0,0.25)] md:text-6xl">
                     {slide.title}
                   </h2>
@@ -102,10 +102,10 @@ export function HeroCarousel() {
                     {slide.description}
                   </p>
                   <div className="flex flex-col justify-center gap-4 sm:flex-row">
-                  <Button asChild variant="default" size="lg">
+                  <Button asChild variant="default" size="lg" className="rounded-[28px]">
                     <Link href={slide.primary.href}>{slide.primary.label}</Link>
                   </Button>
-                  <Button asChild variant="success" size="lg">
+                  <Button asChild variant="accent" size="lg" className="rounded-[28px]">
                     {"external" in slide.secondary && slide.secondary.external ? (
                       <a href={slide.secondary.href} target="_blank" rel="noopener noreferrer">
                         {slide.secondary.label}
@@ -146,12 +146,12 @@ export function HeroCarousel() {
         <CarouselPrevious
           variant="outline"
           size="icon"
-          className="left-2 z-10 border-[var(--purple-primary)]/50 bg-[var(--bg-page)]/70 text-[var(--ink)] backdrop-blur hover:bg-[var(--bg-tint)]/90 md:-left-12"
+          className="left-2 z-10 rounded-[28px] border-[var(--purple-primary)]/50 bg-[var(--bg-page)]/70 text-[var(--ink)] backdrop-blur hover:bg-[var(--bg-tint)]/90 md:-left-12"
         />
         <CarouselNext
           variant="outline"
           size="icon"
-          className="right-2 z-10 border-[var(--purple-primary)]/50 bg-[var(--bg-page)]/70 text-[var(--ink)] backdrop-blur hover:bg-[var(--bg-tint)]/90 md:-right-12"
+          className="right-2 z-10 rounded-[28px] border-[var(--purple-primary)]/50 bg-[var(--bg-page)]/70 text-[var(--ink)] backdrop-blur hover:bg-[var(--bg-tint)]/90 md:-right-12"
         />
       </Carousel>
     </section>

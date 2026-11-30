@@ -7,7 +7,9 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
   Globe,
+  Heart,
   LogIn,
+  LogOut,
   Menu,
   Moon,
   Search,
@@ -19,16 +21,26 @@ import {
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetTitle,
 } from '@/components/ui/sheet'
-import { onAuthStateChanged } from '@/lib/auth'
+import { logout, onAuthStateChanged } from '@/lib/auth'
 import { AuthModal } from '@/components/AuthModal'
 import { CartDrawer } from '@/components/CartDrawer'
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp'
+import { WatchlistPanel } from '@/components/ui/watchlist-panel'
 import { useCart } from '@/components/ui/cart-provider'
+import { useWatchlist } from '@/components/ui/watchlist-provider'
 
 const NAV_EN = [
   { href: '/', label: 'Home' },
@@ -54,14 +66,16 @@ export function Header({ user: initialUser }: { user: { name?: string | null; em
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
-  const { resolvedTheme, setTheme } = useTheme()
+  const { resolvedMode, setTheme, activeTheme, forcedTheme } = useTheme()
   // Both SSR and the first client render assume the dark default; theme provider
   // re-renders with the stored theme once it resolves after hydration.
-  const dark = resolvedTheme !== 'light'
+  const dark = resolvedMode !== 'light'
   const [lang, setLang] = useState<'en' | 'ar'>('en')
   const [authOpen, setAuthOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
+  const [watchlistOpen, setWatchlistOpen] = useState(false)
   const { itemCount } = useCart()
+  const { count: watchlistCount } = useWatchlist()
 
   useEffect(() => {
     const unsub = onAuthStateChanged((firebaseUser) => {
@@ -85,6 +99,14 @@ export function Header({ user: initialUser }: { user: { name?: string | null; em
     router.push(term ? `/catalog?search=${encodeURIComponent(term)}` : '/catalog')
   }
 
+  const handleSignOut = async () => {
+    try {
+      await logout()
+    } finally {
+      setWatchlistOpen(false)
+    }
+  }
+
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--header-bg)] backdrop-blur-md">
@@ -92,7 +114,7 @@ export function Header({ user: initialUser }: { user: { name?: string | null; em
           <div className="flex h-16 items-center justify-between gap-3">
             <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Elona's Toys home">
               <Image
-                src="/images/logo.png"
+                src={activeTheme?.assets?.logo ?? "/images/logo.png"}
                 alt="Elona's Toys logo"
                 width={1024}
                 height={1024}
@@ -119,9 +141,11 @@ export function Header({ user: initialUser }: { user: { name?: string | null; em
               <Button variant="ghost" size="icon" onClick={() => setSearchOpen(true)} aria-label="Search toys">
                 <Search className="h-4 w-4" />
               </Button>
-              <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle light and dark theme">
-                {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-              </Button>
+              {!forcedTheme && (
+                <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle light and dark theme">
+                  {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                </Button>
+              )}
               <Button
                 variant="ghost"
                 size="sm"
@@ -132,14 +156,43 @@ export function Header({ user: initialUser }: { user: { name?: string | null; em
                 <Globe className="h-4 w-4" />
                 {lang === 'en' ? 'EN' : 'AR'}
               </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setAuthOpen(true)}
-                aria-label={user ? 'Account' : 'Sign in'}
-              >
-                {user ? <User className="h-4 w-4" /> : <LogIn className="h-4 w-4" />}
-              </Button>
+              {user ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger
+                    render={
+                      <Button variant="ghost" size="icon" aria-label="Account">
+                        <User className="h-4 w-4" />
+                      </Button>
+                    }
+                  />
+                  <DropdownMenuContent>
+                    <DropdownMenuLabel>{user.name ?? user.email ?? 'Account'}</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={() => setWatchlistOpen(true)}>
+                      <Heart className="h-4 w-4" />
+                      My Watchlist
+                      {watchlistCount > 0 && (
+                        <Badge className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--purple-primary)] px-1.5 text-[10px] text-white">
+                          {watchlistCount > 9 ? '9+' : watchlistCount}
+                        </Badge>
+                      )}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={handleSignOut} variant="destructive">
+                      <LogOut className="h-4 w-4" />
+                      Sign Out
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setAuthOpen(true)}
+                  aria-label="Sign in"
+                >
+                  <LogIn className="h-4 w-4" />
+                </Button>
+              )}
               <Button
                 variant="ghost"
                 size="icon"
@@ -188,10 +241,12 @@ export function Header({ user: initialUser }: { user: { name?: string | null; em
             ))}
           </nav>
           <div className="mt-auto flex flex-wrap gap-2 border-t border-[var(--border)] pt-4">
-            <Button variant="outline" size="sm" onClick={toggleTheme} className="flex-1">
-              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-              {dark ? 'Light' : 'Dark'}
-            </Button>
+            {!forcedTheme && (
+              <Button variant="outline" size="sm" onClick={toggleTheme} className="flex-1">
+                {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                {dark ? 'Light' : 'Dark'}
+              </Button>
+            )}
             <Button
               variant="outline"
               size="sm"
@@ -207,11 +262,15 @@ export function Header({ user: initialUser }: { user: { name?: string | null; em
               className="w-full"
               onClick={() => {
                 setMenuOpen(false)
-                setAuthOpen(true)
+                if (user) {
+                  setWatchlistOpen(true)
+                } else {
+                  setAuthOpen(true)
+                }
               }}
             >
-              {user ? <User className="h-4 w-4" /> : <LogIn className="h-4 w-4" />}
-              {user ? 'Account' : 'Sign in'}
+              {user ? <Heart className="h-4 w-4" /> : <LogIn className="h-4 w-4" />}
+              {user ? 'My Watchlist' : 'Sign in'}
             </Button>
           </div>
         </SheetContent>
@@ -243,7 +302,13 @@ export function Header({ user: initialUser }: { user: { name?: string | null; em
       </Sheet>
 
       {cartOpen && <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />}
-      <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
+      <WatchlistPanel open={watchlistOpen} onClose={() => setWatchlistOpen(false)} />
+      <AuthModal
+        open={authOpen}
+        onClose={() => setAuthOpen(false)}
+        user={user}
+        onSignOut={handleSignOut}
+      />
       <FloatingWhatsApp />
     </>
   )

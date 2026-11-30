@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 
 import { cn } from "@/lib/utils";
+import { useTheme } from "@/components/ui/theme-provider";
 
 const IMAGE_WIDTH = 1344;
 const IMAGE_HEIGHT = 672;
@@ -20,8 +21,6 @@ type Toy = {
   tilt: number;
 };
 
-// Source-image pixel rects (toy boxes plus 5px padding) from
-// scripts/generate-hero-sprites.py. Keep the two in sync.
 const TOYS: Toy[] = [
   { src: "/images/toys/blocks.png", x: 585, y: 154, width: 116, height: 114, ampX: 5, ampY: 9, speed: 0.85, phase: 0.4, tilt: 0.012 },
   { src: "/images/toys/boat.png", x: 708, y: 77, width: 154, height: 191, ampX: 5, ampY: 11, speed: 0.72, phase: 1.6, tilt: 0.011 },
@@ -62,13 +61,18 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 export function HeroCanvas({
   active = true,
   className,
+  backgroundSrc,
 }: {
   active?: boolean;
   className?: string;
+  backgroundSrc?: string;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const activeRef = useRef(active);
   const syncRef = useRef<(() => void) | null>(null);
+  const { activeTheme } = useTheme();
+  const resolvedSrc =
+    backgroundSrc ?? activeTheme?.assets?.heroBackground ?? '/images/elonas-toys-bg.png';
 
   useEffect(() => {
     activeRef.current = active;
@@ -87,15 +91,11 @@ export function HeroCanvas({
     let ready = false;
     let lastTime = 0;
     let reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let backdrop: HTMLImageElement | null = null;
-    let backdropCache: HTMLCanvasElement | null = null;
     let cachedToys: CachedToy[] = [];
     let scale = 1;
     let dpr = 1;
     const sprites: (HTMLImageElement | null)[] = TOYS.map(() => null);
 
-    // Decode and scale once per resize. The frame loop only blits bitmaps,
-    // which is what keeps the animation smooth on lower-powered devices.
     const prepare = () => {
       if (disposed || !canvas.width || !canvas.height) return;
       const cssWidth = canvas.width / dpr;
@@ -103,24 +103,6 @@ export function HeroCanvas({
       scale = Math.min(cssWidth / IMAGE_WIDTH, cssHeight / IMAGE_HEIGHT);
       const dx = (cssWidth - IMAGE_WIDTH * scale) / 2;
       const dy = (cssHeight - IMAGE_HEIGHT * scale) / 2;
-
-      if (backdrop) {
-        const cache = document.createElement("canvas");
-        cache.width = canvas.width;
-        cache.height = canvas.height;
-        const cacheCtx = cache.getContext("2d");
-        if (cacheCtx) {
-          cacheCtx.imageSmoothingQuality = "high";
-          cacheCtx.drawImage(
-            backdrop,
-            dx * dpr,
-            dy * dpr,
-            IMAGE_WIDTH * scale * dpr,
-            IMAGE_HEIGHT * scale * dpr,
-          );
-          backdropCache = cache;
-        }
-      }
 
       cachedToys = TOYS.flatMap((spec, index) => {
         const sprite = sprites[index];
@@ -143,15 +125,14 @@ export function HeroCanvas({
           spec,
         }];
       });
-      ready = !!backdropCache;
+      ready = cachedToys.length > 0;
     };
 
     const draw = (time: number) => {
-      if (disposed || !ready || !backdropCache) return;
+      if (disposed || !ready) return;
       lastTime = time;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(backdropCache, 0, 0);
       if (reduced) return;
 
       const t = time / 1000;
@@ -195,7 +176,6 @@ export function HeroCanvas({
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      // Capping DPR on wide heroes keeps the per-frame fill rate sane.
       dpr = Math.min(window.devicePixelRatio || 1, rect.width > 1200 ? 1.5 : 2);
       const width = Math.round(rect.width * dpr);
       const height = Math.round(rect.height * dpr);
@@ -219,13 +199,10 @@ export function HeroCanvas({
     motionQuery.addEventListener("change", onMotionChange);
     document.addEventListener("visibilitychange", sync);
 
-    Promise.all([
-      loadImage("/images/elonas-toys-bg.png"),
-      ...TOYS.map((toy) => loadImage(toy.src)),
-    ])
-      .then(([plate, ...loaded]) => {
+    // Load toy sprites once.
+    Promise.all(TOYS.map((toy) => loadImage(toy.src)))
+      .then((loaded) => {
         if (disposed) return;
-        backdrop = plate;
         loaded.forEach((image, index) => {
           sprites[index] = image;
         });
@@ -233,9 +210,7 @@ export function HeroCanvas({
         draw(performance.now());
         sync();
       })
-      .catch(() => {
-        // Text and CTAs still render if an asset fails to load.
-      });
+      .catch(() => {});
 
     return () => {
       disposed = true;
@@ -249,10 +224,19 @@ export function HeroCanvas({
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className={cn("pointer-events-none absolute inset-0 h-full w-full", className)}
-      aria-hidden="true"
-    />
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={resolvedSrc}
+        alt=""
+        aria-hidden="true"
+        className={cn("pointer-events-none absolute inset-0 h-full w-full object-cover", className)}
+      />
+      <canvas
+        ref={canvasRef}
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        aria-hidden="true"
+      />
+    </>
   );
 }

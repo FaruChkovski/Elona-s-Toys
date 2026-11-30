@@ -118,7 +118,7 @@ export default function About() {
               rel="noopener noreferrer"
               className="w-full"
             >
-              <Button size="lg" variant="default" className="w-full bg-[#25D366] hover:bg-[#128C7E] text-[#12071f] font-bold">
+              <Button size="lg" variant="default" className="w-full bg-[var(--whatsapp)] hover:bg-[var(--whatsapp-hover)] text-[var(--gold-foreground)] font-bold">
                 📱 WhatsApp Us
               </Button>
             </a>
