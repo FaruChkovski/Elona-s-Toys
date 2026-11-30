@@ -100,7 +100,7 @@ export function HeroCanvas({
       if (disposed || !canvas.width || !canvas.height) return;
       const cssWidth = canvas.width / dpr;
       const cssHeight = canvas.height / dpr;
-      scale = Math.max(cssWidth / IMAGE_WIDTH, cssHeight / IMAGE_HEIGHT);
+      scale = Math.min(cssWidth / IMAGE_WIDTH, cssHeight / IMAGE_HEIGHT);
       const dx = (cssWidth - IMAGE_WIDTH * scale) / 2;
       const dy = (cssHeight - IMAGE_HEIGHT * scale) / 2;
 
