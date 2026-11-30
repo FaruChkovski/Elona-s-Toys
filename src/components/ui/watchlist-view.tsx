@@ -63,54 +63,58 @@ export function WatchlistView({ className = 'px-4 py-20' }: { className?: string
               </Button>
             </div>
 
-            <StaggerContainer className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <StaggerContainer className="flex flex-col gap-4">
               {items.map((item) => (
-                <SpringCard key={item.id} whileTap={{ scale: 0.98 }} className="h-full">
-                  <Card className="flex h-full flex-col overflow-hidden border-[var(--border)] bg-[var(--surface-card)] transition-all hover:border-[var(--purple-primary)]/60 hover:shadow-[0_0_28px_var(--glow-purple)] motion-reduce:transition-none">
-                    <div className="relative m-3 mb-0 h-40 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-page)]">
+                <SpringCard key={item.id} whileTap={{ scale: 0.98 }}>
+                  <Card className="flex flex-row items-stretch gap-4 overflow-hidden border-[var(--border)] bg-[var(--surface-card)] p-3 transition-all hover:border-[var(--purple-primary)]/60 hover:shadow-[0_0_28px_var(--glow-purple)] motion-reduce:transition-none">
+                    <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-page)] sm:h-32 sm:w-32">
                       {item.image ? (
                         <Image
                           src={imagePath(item.image)}
                           alt={item.name}
                           fill
                           className="object-cover"
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          sizes="96px"
                         />
                       ) : (
-                        <div className="flex h-full items-center justify-center text-5xl" aria-hidden="true">
+                        <div className="flex h-full items-center justify-center text-4xl" aria-hidden="true">
                           🧸
                         </div>
                       )}
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => remove(item.id)}
-                        aria-label={`Remove ${item.name} from watchlist`}
-                        className="absolute right-2 top-2 h-8 w-8 rounded-full border border-[var(--border)] bg-[var(--header-bg)] backdrop-blur-md"
-                      >
-                        <Trash2 className="h-4 w-4 text-[var(--berry-accent)]" />
-                      </Button>
                     </div>
-                    <div className="flex flex-1 flex-col p-4">
-                      <h3 className="mb-1 line-clamp-1 font-fredoka text-lg font-bold text-[var(--ink)]">
-                        {item.name}
-                      </h3>
+                    <div className="flex flex-1 flex-col">
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="line-clamp-1 font-fredoka text-lg font-bold text-[var(--ink)]">
+                          {item.name}
+                        </h3>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => remove(item.id)}
+                          aria-label={`Remove ${item.name} from watchlist`}
+                          className="h-8 w-8 shrink-0 rounded-full border border-[var(--border)] bg-[var(--header-bg)] backdrop-blur-md"
+                        >
+                          <Trash2 className="h-4 w-4 text-[var(--berry-accent)]" />
+                        </Button>
+                      </div>
                       {item.ageBracket && (
-                        <Badge variant="secondary" className="mb-3 w-fit">
+                        <Badge variant="secondary" className="mb-2 w-fit">
                           {item.ageBracket}
                         </Badge>
                       )}
-                      <p className="mt-auto mb-3 font-fredoka text-xl font-bold text-[var(--gold)]">
-                        $ {item.price}
-                      </p>
-                      <AddToCartButton
-                        id={item.id}
-                        name={item.name}
-                        price={item.price}
-                        image={item.image}
-                        variant="gold"
-                        size="full"
-                      />
+                      <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-2">
+                        <p className="font-fredoka text-xl font-bold text-[var(--gold)]">
+                          $ {item.price}
+                        </p>
+                        <AddToCartButton
+                          id={item.id}
+                          name={item.name}
+                          price={item.price}
+                          image={item.image}
+                          variant="gold"
+                          size="default"
+                        />
+                      </div>
                     </div>
                   </Card>
                 </SpringCard>

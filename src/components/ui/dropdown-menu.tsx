@@ -90,9 +90,9 @@ function DropdownMenuGroup({ className, ...props }: MenuPrimitive.Group.Props) {
 function DropdownMenuLabel({
   className,
   ...props
-}: MenuPrimitive.GroupLabel.Props) {
+}: React.ComponentProps<"div">) {
   return (
-    <MenuPrimitive.GroupLabel
+    <div
       data-slot="dropdown-menu-label"
       className={cn("px-3 py-1.5 text-xs font-medium text-[var(--ink-muted)]", className)}
       {...props}
