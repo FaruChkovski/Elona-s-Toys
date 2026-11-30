@@ -76,7 +76,7 @@ export function HeroCarousel() {
 
   return (
     <section
-      className="relative flex min-h-[92dvh] items-center overflow-hidden px-4 py-6 md:px-12"
+      className="relative flex min-h-[100dvh] items-center overflow-hidden px-4 py-0 md:px-12"
       onMouseEnter={() => { pausedRef.current = true; }}
       onMouseLeave={() => { pausedRef.current = false; }}
       onFocusCapture={() => { pausedRef.current = true; }}
