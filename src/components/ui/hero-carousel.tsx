@@ -88,7 +88,7 @@ export function HeroCarousel() {
         className="relative mx-auto w-full h-full"
         aria-label="Elona's Toys highlights"
       >
-        <CarouselContent>
+        <CarouselContent className="h-full">
           {SLIDES.map((slide, index) => (
             <CarouselItem key={slide.title} className="flex items-stretch justify-start px-1 py-0">
               <div className="relative h-full w-full min-h-[420px] overflow-hidden rounded-[28px] border border-[var(--purple-primary)]/30 bg-[var(--surface)] shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:min-h-[480px] md:min-h-[540px]">
