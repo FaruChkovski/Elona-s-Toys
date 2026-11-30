@@ -85,16 +85,16 @@ export function HeroCarousel() {
       <Carousel
         setApi={setApi}
         opts={{ loop: true, duration: 38 }}
-        className="relative mx-auto w-full"
+        className="relative mx-auto w-full h-full"
         aria-label="Elona's Toys highlights"
       >
         <CarouselContent>
           {SLIDES.map((slide, index) => (
-            <CarouselItem key={slide.title} className="flex items-start justify-center px-1 py-4">
-              <div className="relative h-[420px] w-full overflow-hidden rounded-[28px] border border-[var(--purple-primary)]/30 bg-[var(--surface)] shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:h-[480px] md:h-[540px]">
+            <CarouselItem key={slide.title} className="flex items-stretch justify-start px-1 py-0">
+              <div className="relative h-full w-full min-h-[420px] overflow-hidden rounded-[28px] border border-[var(--purple-primary)]/30 bg-[var(--surface)] shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:min-h-[480px] md:min-h-[540px]">
                 <HeroCanvas active={selected === index} />
                 <div className="absolute inset-0 bg-[var(--hero-image-scrim)]" aria-hidden="true" />
-                <div className="relative flex h-full flex-col items-center justify-center px-6 text-center">
+                <div className="relative flex h-full flex-col items-start justify-start px-6 text-start">
                   <h2 className="mb-6 bg-gradient-to-r from-[var(--purple-soft)] to-[var(--purple-primary)] bg-clip-text font-fredoka text-4xl font-bold tracking-tighter text-transparent drop-shadow-[0_2px_12px_rgba(0,0,0,0.25)] md:text-6xl">
                     {slide.title}
                   </h2>
