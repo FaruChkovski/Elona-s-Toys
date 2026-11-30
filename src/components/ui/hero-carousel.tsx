@@ -94,7 +94,7 @@ export function HeroCarousel() {
               <div className="relative h-full w-full min-h-[420px] overflow-hidden rounded-[28px] border border-[var(--purple-primary)]/30 bg-[var(--surface)] shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:min-h-[480px] md:min-h-[540px]">
                 <HeroCanvas active={selected === index} />
                 <div className="absolute inset-0 bg-[var(--hero-image-scrim)]" aria-hidden="true" />
-                <div className="relative flex h-full flex-col items-center justify-end pb-24 px-6 text-center">
+                <div className="relative flex h-full flex-col items-center justify-end pb-32 px-6 text-center">
                   <h2 className="mb-6 bg-gradient-to-r from-[var(--purple-soft)] to-[var(--purple-primary)] bg-clip-text font-fredoka text-4xl font-bold tracking-tighter text-transparent drop-shadow-[0_2px_12px_rgba(0,0,0,0.25)] md:text-6xl">
                     {slide.title}
                   </h2>
