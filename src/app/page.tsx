@@ -49,7 +49,7 @@ export default async function Home() {
       <HeroCarousel />
 
       {/* Watchlist — client view reads the shared watchlist context */}
-      <WatchlistView className="px-4 py-10 -mt-24" />
+      <WatchlistView className="px-4 pb-10 pt-0 -mt-4" />
 
       {/* Special Offers */}
       <section className="px-4 py-20">

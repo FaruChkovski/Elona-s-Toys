@@ -143,7 +143,11 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       ref={carouselRef}
-      className="overflow-hidden"
+      // h-full keeps the percentage-height chain intact for consumers that
+      // stretch slides (e.g. a full-height hero); without it `h-full` on the
+      // inner flex/item resolves against auto and the card collapses to its
+      // content height.
+      className="h-full overflow-hidden"
       data-slot="carousel-content"
     >
       <div

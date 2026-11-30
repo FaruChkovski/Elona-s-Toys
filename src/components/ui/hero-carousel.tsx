@@ -76,7 +76,7 @@ export function HeroCarousel() {
 
   return (
     <section
-      className="relative flex h-[100dvh] items-center justify-center overflow-hidden px-4 py-0 md:px-12"
+      className="relative flex h-[100dvh] items-center justify-center overflow-hidden px-4 py-10 md:px-12"
       onMouseEnter={() => { pausedRef.current = true; }}
       onMouseLeave={() => { pausedRef.current = false; }}
       onFocusCapture={() => { pausedRef.current = true; }}
@@ -85,13 +85,13 @@ export function HeroCarousel() {
       <Carousel
         setApi={setApi}
         opts={{ loop: true, duration: 38 }}
-        className="relative mx-auto w-full h-full"
+        className="relative mx-auto w-full max-w-6xl"
         aria-label="Elona's Toys highlights"
       >
         <CarouselContent className="h-full">
           {SLIDES.map((slide, index) => (
             <CarouselItem key={slide.title} className="relative flex items-center justify-center px-1 py-0 h-full">
-              <div className="relative h-full w-full min-h-[420px] overflow-hidden rounded-[28px] border border-[var(--purple-primary)]/30 bg-[var(--surface)] shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:min-h-[480px] md:min-h-[540px]">
+              <div className="relative h-full w-full min-h-[420px] overflow-hidden rounded-[28px] border border-[var(--purple-primary)]/30 bg-[var(--surface)] shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:min-h-[480px] md:min-h-[540px] lg:h-[calc(100dvh-10rem)] lg:min-h-[540px]">
                 <HeroCanvas active={selected === index} />
                 <div className="absolute inset-0 bg-[var(--hero-image-scrim)]" aria-hidden="true" />
                 <div className="relative flex h-full flex-col items-center justify-end pb-32 px-6 text-center">
@@ -139,15 +139,19 @@ export function HeroCarousel() {
           ))}
         </CarouselContent>
 
+        {/* Arrows hug the card edges. The wrapper's inset-y-0 + my-auto already
+            centres them vertically against the stretched slide height; adding
+            top-1/2/-translate-y here double-centres them against the section
+            and pushes them below the card. */}
         <CarouselPrevious
           variant="outline"
           size="icon"
-          className="top-1/2 -translate-y-1/2 -left-12 z-10 border-[var(--purple-primary)]/50 bg-[var(--bg-page)]/70 text-[var(--ink)] backdrop-blur hover:bg-[var(--bg-tint)]/90"
+          className="left-2 z-10 border-[var(--purple-primary)]/50 bg-[var(--bg-page)]/70 text-[var(--ink)] backdrop-blur hover:bg-[var(--bg-tint)]/90 md:-left-12"
         />
         <CarouselNext
           variant="outline"
           size="icon"
-          className="top-1/2 -translate-y-1/2 -right-12 z-10 border-[var(--purple-primary)]/50 bg-[var(--bg-page)]/70 text-[var(--ink)] backdrop-blur hover:bg-[var(--bg-tint)]/90"
+          className="right-2 z-10 border-[var(--purple-primary)]/50 bg-[var(--bg-page)]/70 text-[var(--ink)] backdrop-blur hover:bg-[var(--bg-tint)]/90 md:-right-12"
         />
       </Carousel>
     </section>
