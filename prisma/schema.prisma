@@ -6,6 +6,11 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Role {
+  USER
+  ADMIN
+}
+
 model User {
   id            String    @id @default(cuid())
   email         String    @unique
@@ -13,27 +18,38 @@ model User {
   image         String?
   emailVerified Boolean   @default(false)
   provider      String    @default("email")
+  role          Role      @default(USER)
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+  deletedBy     String?
   orders        Order[]
+
+  @@index([deletedAt])
 }
 
 model Product {
-  id          String   @id @default(cuid())
-  name        String
-  nameAr      String?
-  price       Int
-  ageBracket  String
-  category    String
-  stock       String   @default("In Stock")
-  images      Json
-  description String
-  descriptionAr String?
-  details     String?
-  isSpecial   Boolean  @default(false)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime  @updatedAt
-  orderItems  OrderItem[]
+  id              String   @id @default(cuid())
+  name            String
+  nameAr          String?
+  price           Int
+  ageBracket      String
+  category        String
+  stock           String   @default("In Stock")
+  quantity        Int      @default(0)
+  reorderThreshold Int     @default(0)
+  images          Json
+  description     String
+  descriptionAr   String?
+  details         String?
+  isSpecial       Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime  @updatedAt
+  deletedAt       DateTime?
+  deletedBy       String?
+  orderItems      OrderItem[]
+
+  @@index([deletedAt])
 }
 
 model Order {
@@ -43,7 +59,11 @@ model Order {
   total     Int
   status    String   @default("pending")
   createdAt DateTime  @default(now())
+  deletedAt DateTime?
+  deletedBy String?
   items     OrderItem[]
+
+  @@index([deletedAt])
 }
 
 model OrderItem {
@@ -54,4 +74,37 @@ model OrderItem {
   product   Product @relation(fields: [productId], references: [id])
   quantity  Int
   price     Int
+}
+
+model FeatureFlag {
+  key       String   @id
+  enabled   Boolean  @default(false)
+  payload   Json?
+  updatedAt DateTime @updatedAt
+  updatedBy String?
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String?
+  diff      Json?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  type      String
+  title     String
+  body      String
+  entity    String?
+  entityId  String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([type, createdAt])
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'
+import { getFlag } from '@/lib/flags'
 import { BlurFade } from '@/components/motion-presets/BlurFade'
 import { CatalogView } from '@/components/catalog-view'
 import type { ProductCardProduct } from '@/components/ui/product-card'
@@ -24,9 +25,28 @@ export default async function Catalog({
 }) {
   const params = await searchParams
 
+  const catalogFlag = await getFlag('catalog_enabled')
+  if (!catalogFlag.enabled) {
+    return (
+      <section className="px-4 py-16">
+        <div className="w-full text-center">
+          <BlurFade>
+            <h1 className="font-fredoka text-3xl font-bold text-[var(--purple-soft)] md:text-4xl">
+              Catalog
+            </h1>
+            <p className="mt-2 text-[var(--ink-muted)]">
+              Our catalog is temporarily unavailable. Please check back soon.
+            </p>
+          </BlurFade>
+        </div>
+      </section>
+    )
+  }
+
   let products: ProductCardProduct[] = []
   try {
     products = (await prisma.product.findMany({
+      where: { deletedAt: null },
       orderBy: { createdAt: 'desc' },
     })) as unknown as ProductCardProduct[]
   } catch (e) {

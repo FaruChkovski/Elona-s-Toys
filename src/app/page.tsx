@@ -35,7 +35,7 @@ export default async function Home() {
   let specialOffers: Product[] = []
   try {
     specialOffers = (await prisma.product.findMany({
-      where: { isSpecial: true },
+      where: { isSpecial: true, deletedAt: null },
       orderBy: { createdAt: 'desc' },
       take: 6,
     })) as unknown as Product[]

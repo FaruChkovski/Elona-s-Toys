@@ -23,6 +23,7 @@ interface Product {
   descriptionAr?: string | null
   details?: string | null
   isSpecial: boolean
+  deletedAt?: Date | null
 }
 
 export default async function ProductDetail({
@@ -31,7 +32,8 @@ export default async function ProductDetail({
   const { id } = await params
   let product: Product | null = null
   try {
-    product = (await prisma.product.findUnique({ where: { id } })) as unknown as Product;
+    const row = (await prisma.product.findUnique({ where: { id } })) as unknown as Product | null
+    product = row && !row.deletedAt ? row : null
   } catch (e) {
     console.error('Failed to fetch product:', e)
   }

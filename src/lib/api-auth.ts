@@ -2,6 +2,7 @@ import 'server-only'
 import { NextResponse } from 'next/server'
 import type { DecodedIdToken } from 'firebase-admin/auth'
 import { isFirebaseAdminConfigured, verifyIdToken } from '@/lib/firebase-admin'
+import { prisma } from '@/lib/prisma'
 
 export type AuthResult =
   | { ok: true; user: DecodedIdToken }
@@ -53,4 +54,41 @@ export async function requireUser(request: Request): Promise<AuthResult> {
       response: NextResponse.json({ error: 'Invalid or expired session.' }, { status: 401 }),
     }
   }
+}
+
+/**
+ * Verifies the caller is an authenticated admin. Runs `requireUser` first, then
+ * requires the `role` custom claim to be `admin` AND cross-checks the database
+ * `User.role` so a stale or forged claim cannot grant access on its own.
+ *
+ * The database check is keyed on the token `uid` mapped to a `User` row by a
+ * deterministic id (`firebase:<uid>`) written by `scripts/grant-admin.mjs`.
+ */
+export async function requireAdmin(request: Request): Promise<AuthResult> {
+  const auth = await requireUser(request)
+  if (!auth.ok) return auth
+
+  const claimRole = (auth.user as { role?: unknown }).role
+  if (claimRole !== 'admin') {
+    return {
+      ok: false,
+      response: NextResponse.json({ error: 'Admin access required.' }, { status: 403 }),
+    }
+  }
+
+  // Note: intentionally NOT filtering `deletedAt` here — a soft-deleted admin
+  // must still resolve so requireAdmin keeps working for that account.
+  const dbUser = await prisma.user.findUnique({
+    where: { id: `firebase:${auth.user.uid}` },
+    select: { role: true },
+  })
+
+  if (!dbUser || dbUser.role !== 'ADMIN') {
+    return {
+      ok: false,
+      response: NextResponse.json({ error: 'Admin access required.' }, { status: 403 }),
+    }
+  }
+
+  return auth
 }

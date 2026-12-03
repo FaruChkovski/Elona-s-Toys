@@ -25,38 +25,38 @@ const products = JSON.parse(readFileSync(path.join(root, 'prisma', 'products.jso
 
 const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: DATABASE_URL }) })
 
+// Derive numeric inventory from the legacy free-form stock string so the seed
+// stays consistent with the new quantity/reorderThreshold columns.
+function numericStock(stock) {
+  const s = (stock ?? '').toLowerCase()
+  if (s.includes('out')) return { quantity: 0, reorderThreshold: 2 }
+  if (s.includes('low')) return { quantity: 2, reorderThreshold: 2 }
+  return { quantity: 10, reorderThreshold: 2 }
+}
+
 async function main() {
   const specialOffers = products.store?.specialOffers ?? []
   for (const p of products.products) {
+    const inv = numericStock(p.stock)
+    const base = {
+      name: p.name,
+      nameAr: p.nameAr ?? null,
+      price: p.price,
+      ageBracket: p.ageBracket,
+      category: p.category,
+      stock: p.stock,
+      quantity: inv.quantity,
+      reorderThreshold: inv.reorderThreshold,
+      images: p.images,
+      description: p.description,
+      descriptionAr: p.descriptionAr ?? null,
+      details: p.details ?? null,
+      isSpecial: specialOffers.includes(p.id),
+    }
     await prisma.product.upsert({
       where: { id: p.id },
-      update: {
-        name: p.name,
-        nameAr: p.nameAr ?? null,
-        price: p.price,
-        ageBracket: p.ageBracket,
-        category: p.category,
-        stock: p.stock,
-        images: p.images,
-        description: p.description,
-        descriptionAr: p.descriptionAr ?? null,
-        details: p.details ?? null,
-        isSpecial: specialOffers.includes(p.id),
-      },
-      create: {
-        id: p.id,
-        name: p.name,
-        nameAr: p.nameAr ?? null,
-        price: p.price,
-        ageBracket: p.ageBracket,
-        category: p.category,
-        stock: p.stock,
-        images: p.images,
-        description: p.description,
-        descriptionAr: p.descriptionAr ?? null,
-        details: p.details ?? null,
-        isSpecial: specialOffers.includes(p.id),
-      },
+      update: base,
+      create: { id: p.id, ...base },
     })
   }
   console.log('Seeded products:', await prisma.product.count())

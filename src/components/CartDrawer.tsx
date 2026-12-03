@@ -1,11 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { imagePath } from "@/lib/utils"
 import { useCart } from "@/components/ui/cart-provider";
+import { Button } from "@/components/ui/button";
+import { currentUser, getIdToken, onAuthStateChanged } from "@/lib/auth";
 import { X, Mail } from "lucide-react";
 
 interface CartDrawerProps {
@@ -18,6 +20,17 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
 
   const whatsAppNumber = "96178702712";
 
+  const [signedIn, setSignedIn] = useState(() => !!currentUser());
+  const [placing, setPlacing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [confirmation, setConfirmation] = useState<{ orderId: string; total: number } | null>(
+    null,
+  );
+
+  useEffect(() => {
+    return onAuthStateChanged((user) => setSignedIn(!!user));
+  }, []);
+
   const buildOrderMessage = useCallback(() => {
     if (items.length === 0) return "Hi Elona's Toys, I'd like to order:";
     const lines = items.map(
@@ -25,6 +38,38 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
     );
     return `Hi Elona's Toys, I'd like to order:\n${lines.join("\n")}\nTotal: $${total.toFixed(2)}`;
   }, [items, total]);
+
+  const placeOrder = useCallback(async () => {
+    setPlacing(true);
+    setError(null);
+    setConfirmation(null);
+    try {
+      const token = await getIdToken(true);
+      if (!token) {
+        setError("Please sign in to place an order.");
+        return;
+      }
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ items: items.map(({ id, qty }) => ({ id, qty })) }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 201) {
+        clearCart();
+        setConfirmation({ orderId: data.orderId, total: data.total });
+      } else {
+        setError(data.error ?? "Could not place your order. Please try again.");
+      }
+    } catch {
+      setError("Could not place your order. Please try again.");
+    } finally {
+      setPlacing(false);
+    }
+  }, [items, clearCart]);
 
   return (
     <AnimatePresence>
@@ -157,6 +202,26 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
             <div className="border-t border-[var(--border)] p-6">
               {items.length > 0 && (
                 <>
+                  {confirmation && (
+                    <div className="mb-4 rounded-xl border border-[var(--success)] bg-[var(--success)]/10 p-3 text-sm text-[var(--ink)]">
+                      Order placed! <span className="font-semibold">#{confirmation.orderId}</span>{" "}
+                      · ${confirmation.total.toFixed(2)}
+                    </div>
+                  )}
+                  {error && (
+                    <p className="mb-4 text-sm text-[var(--sale-red)]">{error}</p>
+                  )}
+                  {signedIn && (
+                    <Button
+                      variant="default"
+                      size="full"
+                      className="mb-3"
+                      onClick={placeOrder}
+                      disabled={placing}
+                    >
+                      {placing ? "Placing order…" : "Place Order"}
+                    </Button>
+                  )}
                   <a
                     href={`https://wa.me/${whatsAppNumber}?text=${encodeURIComponent(buildOrderMessage())}`}
                     target="_blank"
