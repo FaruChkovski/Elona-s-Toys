@@ -6,3 +6,9 @@ allowBuilds:
   protobufjs: true
   sharp: false
   unrs-resolver: false
+
+# firebase-admin -> jwks-rsa -> jose@6 is ESM-only and crashes the serverless
+# function (ERR_REQUIRE_ESM). jwks-rsa only uses importJWK/exportSPKI (in v5),
+# so pin it to the CommonJS-compatible jose v5.
+overrides:
+  'jwks-rsa>jose': '^5.9.6'
